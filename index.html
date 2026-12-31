@@ -103,6 +103,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
     <div id="side">
       <button class="pan" id="btnUndo" title="Hoàn tác việc vừa làm" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#14304a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 010 12h-2" transform="translate(0,-3)"/></svg></button>
       <button class="pan" id="btnLayer" title="Lớp bản đồ"><svg viewBox="0 0 24 24" fill="none" stroke="#14304a" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z" fill="#ffc531"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg></button>
+      <button class="pan" id="btnHall" title="Tòa thị chính: thuế và an sinh"><svg viewBox="0 0 24 24" fill="#ffc531" stroke="#14304a" stroke-width="2" stroke-linejoin="round"><path d="M3 9.5L12 4l9 5.5z"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8" fill="none" stroke-width="2.4"/><path d="M3 20h18" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg></button>
       <button class="pan" id="btnStats" title="Sổ thành phố"><svg viewBox="0 0 24 24" fill="none" stroke="#14304a" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg></button>
       <button class="pan" id="btnMenu" title="Hướng dẫn và bản đồ mới"><svg viewBox="0 0 24 24" fill="none" stroke="#14304a" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
@@ -146,6 +147,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .btn{padding:11px 16px;border-radius:12px;border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink);background:#fff;font:800 16px/1 var(--disp)}
 .btn.go{background:var(--sun)}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.seg button{flex:1 1 auto;padding:9px 10px;border-radius:10px;border:2px solid var(--ink);background:#fff;font:800 13.5px/1 var(--disp)}
+.seg button.on{background:var(--ink);color:var(--sun)}
+#hallBody p{font-size:13px;margin:0 0 4px}
+.fr{display:grid;grid-template-columns:1fr 70px 56px;gap:8px;align-items:center;padding:6px 0;border-top:2px dashed #c3d3df;font-size:13px}
+.fr span{display:flex;flex-direction:column;line-height:1.25}.fr small{color:var(--mute);font-size:11.5px}
+.fr i{height:12px;border-radius:6px;border:1.5px solid var(--ink);background:linear-gradient(90deg,var(--bad) var(--w,50%),#fff var(--w,50%))}
+.fr>b{text-align:right;font-variant-numeric:tabular-nums}
+#moneyChip{cursor:pointer}
 .btn.sm{padding:8px 10px;font-size:13px;border-width:2px;box-shadow:0 2px 0 var(--ink)}
 .btn:disabled{opacity:.4;box-shadow:none}
 .mk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 0;border-top:2px dashed #c3d3df}
@@ -167,6 +177,10 @@ label.f{display:block;font:700 13px var(--body);margin:12px 0 4px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink);vertical-align:-1px}
 .kv{display:grid;grid-template-columns:1fr auto;gap:3px 14px;font-size:13.5px;font-variant-numeric:tabular-nums}
 .kv b{font-weight:700;text-align:right}
+.chk{list-style:none;margin:4px 0 0;padding:0;font-size:13px;display:grid;gap:4px}
+.chk li{display:flex;gap:7px;align-items:flex-start}
+.chk li::before{content:'';width:15px;height:15px;border-radius:50%;flex:none;border:2px solid var(--ink);background:var(--bad);margin-top:1px}
+.chk li.ok::before{background:var(--good)}
 #chart{width:100%;height:120px;display:block;border:2px solid var(--ink);border-radius:10px;background:#fff}
 .bars{display:grid;gap:5px;font-size:12.5px}
 .bars div{display:grid;grid-template-columns:92px 1fr 44px;gap:8px;align-items:center}
@@ -202,7 +216,8 @@ label.f{display:block;font:700 13px var(--body);margin:12px 0 4px}
       <li><span><b>Điện phải có dây dẫn.</b> Nhà máy chỉ cấp điện cho các nhà quanh nó. Muốn điện đi xa, đặt trạm điện nối tiếp nhau.</span></li>
       <li><span><b>Trường, trạm, công an, vui chơi.</b> Thiếu trường thì trẻ lêu lổng, sinh trộm vặt. Thiếu chỗ vui chơi thì dân buồn chán. Dân càng hạnh phúc, người đến càng đông.</span></li>
       <li><span><b>Khai thác và buôn bán.</b> Ruộng, trại gỗ, mỏ đá, bến cá, mỏ vàng, mỏ đá quý. Thiếu đá, gỗ thì ra Chợ mua; có vàng, đá quý thì mang ra Chợ bán.</span></li>
-      <li><span><b>Mở rộng bản đồ.</b> Mua thêm các mảnh đất mờ. Muốn lấp biển thì phải phá núi lấy đất đá, tốn xu và tốn thợ.</span></li>
+      <li><span><b>Em là thị trưởng.</b> Ở Tòa thị chính em chọn mức thuế, phí khói bụi và trợ cấp cho người già, người mất việc. Thuế cao thì nhiều xu nhưng dân và xưởng bỏ đi; không trợ cấp thì cửa hàng ế, trộm vặt tăng. Sổ thành phố có bảng ma sát kinh tế cho biết thành phố đang mất của vì đâu: tắc đường, ốm đau, thiếu thợ, mất điện.</span></li>
+      <li><span><b>Mở rộng bản đồ.</b> Đất không tự nhiên mà có: phải dùng hết đất cũ, đủ dân, dân hạnh phúc, đền bù cho người đang ở đó, chờ làm thủ tục và đóng thuế đất. Muốn lấp biển thì phải phá núi lấy đất đá, tốn xu và tốn thợ.</span></li>
       <li><span><b>Nghe dân và chú kỹ sư.</b> Bong bóng trên nóc nhà là lời dân nói. Bấm vào lời gợi ý, bản đồ lướt tới chỗ cần sửa. Lỡ tay thì bấm Hoàn tác.</span></li>
     </ol>
     <h2>Điều khiển</h2>
@@ -218,6 +233,26 @@ label.f{display:block;font:700 13px var(--body);margin:12px 0 4px}
     <p>Em đang có <b id="mkMoney">0 xu</b>. <span id="mkMsg"></span></p>
     <div id="mkRows"></div>
     <p style="color:var(--mute);font-size:12.5px;margin-top:10px">Lương thực, gỗ, đá, hàng hóa dư nhiều thì xe tải tự chở đi bán. Vàng và đá quý thì em tự quyết định lúc nào bán.</p>
+  </div>
+</div>
+<div class="veil" id="dlgHall" hidden>
+  <div class="sheet pan">
+    <button class="x" data-close aria-label="Đóng">✕</button>
+    <h1>Tòa thị chính</h1>
+    <p>Em là thị trưởng. Mỗi lựa chọn đều có cái được và cái mất, không có lựa chọn nào chỉ toàn lợi.</p>
+    <div id="hallBody"></div>
+    <p id="hallNet" style="margin-top:12px;font-weight:700"></p>
+  </div>
+</div>
+<div class="veil" id="dlgLand" hidden>
+  <div class="sheet pan" style="max-width:440px">
+    <h1>Mua mảnh đất này?</h1>
+    <p id="ldDesc"></p>
+    <div class="kv" id="ldParts"></div>
+    <h2>Điều kiện để được mua</h2>
+    <ul class="chk" id="ldConds"></ul>
+    <p id="ldNote" style="color:var(--mute);font-size:12.5px;margin-top:10px"></p>
+    <div class="row" style="margin-top:12px"><button class="btn" id="ldNo">Để sau</button><button class="btn go" id="ldBuy">Mua</button></div>
   </div>
 </div>
 <div class="veil" id="dlgReset" hidden>
@@ -237,6 +272,9 @@ label.f{display:block;font:700 13px var(--body);margin:12px 0 4px}
     <div class="kv" style="margin-top:8px" id="stPop"></div>
     <h2>Hạnh phúc của dân đến từ đâu?</h2>
     <div class="bars" id="stBars"></div>
+    <h2>Ma sát kinh tế: thành phố đang mất của vì đâu?</h2>
+    <p id="stFrSum" style="font-size:13px"></p>
+    <div id="stFr"></div>
     <h2>Kho hàng</h2>
     <div class="kv" id="stStock"></div>
     <h2>Thu chi mỗi tháng</h2>
@@ -436,6 +474,8 @@ function newState(seed, name, bare) {
   const S = Object.assign({ seed, name: name || 'Phố Nhỏ', road: new Uint8Array(N), b: new Array(N).fill(null), list: [], nid: 1, money: 800, stock: { food: 30, wood: 30, stone: 40, goods: 6, gold: 0, gem: 0, fill: 0 }, own: new Uint8Array(NP), bought: 0, oreQ: new Float32Array(N), tick: 0, pop: 0, happy: 60, hist: [], mods: {}, mile: 0, fins: [], flag: {}, growth: 0 }, m);
   for (let i = 0; i < N; i++) if (S.ore[i]) S.oreQ[i] = S.ore[i] === 1 ? 240 : 100;
   { const px = (m.start % W) / PLOT | 0, py = (m.start / W | 0) / PLOT | 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const x = px + dx, y = py + dy; if (x >= 0 && y >= 0 && x < PW && y < PH) S.own[y * PW + x] = 1; } }
+  S.folk = new Uint8Array(NP); for (let p = 0; p < NP; p++) { if (S.own[p]) continue; const sc = plotScan(S, p); S.folk[p] = Math.min(5, Math.floor((sc.build - sc.forest * 0.6) / 28) + (sc.fert > 25 ? 1 : 0)); }
+  S.pend = null; S.resettle = 0; S.pol = { tp: 1, tb: 1, eco: 0, wf: 1 };
   if (bare) return S;
   for (const i of m.roadPath) { S.road[i] = 1; if (S.terr[i] === FOREST) { S.terr[i] = GRASS; S.mods[i] = GRASS; } }
   const spots = [], tail = m.roadPath.slice(-6).reverse();
@@ -452,9 +492,32 @@ function newState(seed, name, bare) {
 }
 const jobsOf = b => b.k === 'C' ? CJOB[b.l] : b.k === 'I' ? IJOB[b.l] : b.k === 'R' ? 0 : (DEF[b.k].jobs || 0);
 const useOf = (k, l) => k === 'R' ? RUSE[l] : k === 'C' ? CUSE[l] : k === 'I' ? IUSE[l] : (DEF[k].use || 0);
-const landCost = S => 250 + 150 * S.bought;
-function canBuy(S, p) { if (p < 0 || p >= NP || S.own[p]) return false; const px = p % PW, py = p / PW | 0; return !!((px > 0 && S.own[p - 1]) || (px < PW - 1 && S.own[p + 1]) || (py > 0 && S.own[p - PW]) || (py < PH - 1 && S.own[p + PW])); }
-function buyPlot(S, p) { const c = landCost(S); if (!canBuy(S, p) || S.money < c) return false; S.money -= c; S.own[p] = 1; S.bought++; return true; }
+/* ----- Mua đất: đất có giá theo thứ nằm trong nó, có điều kiện, có đền bù, có thủ tục ----- */
+function plotScan(S, p) {
+  const x0 = (p % PW) * PLOT, y0 = (p / PW | 0) * PLOT, r = { build: 0, gold: 0, gem: 0, water: 0, fert: 0, forest: 0 };
+  for (let y = y0; y < y0 + PLOT; y++) for (let x = x0; x < x0 + PLOT; x++) { const i = ix(x, y), t = S.terr[i]; if (t === WATER) r.water++; else if (t !== ROCK) r.build++; if (t === FOREST) r.forest++; if (S.fert[i]) r.fert++; if (S.ore[i] && S.oreQ[i] > 0) { if (S.ore[i] === 1) r.gold++; else r.gem++; } }
+  return r;
+}
+function landUse(S) { let used = 0, tot = 0; for (let i = 0; i < N; i++) { if (!S.own[plotOf(i % W, i / W | 0)] || S.terr[i] === WATER || S.terr[i] === ROCK) continue; tot++; if (S.road[i] || S.b[i]) used++; } return tot ? used / tot : 0; }
+function canBuy(S, p) { if (p < 0 || p >= NP || S.own[p] || (S.pend && S.pend.p === p)) return false; const px = p % PW, py = p / PW | 0; return !!((px > 0 && S.own[p - 1]) || (px < PW - 1 && S.own[p + 1]) || (py > 0 && S.own[p - PW]) || (py < PH - 1 && S.own[p + PW])); }
+function landQuote(S, p) {
+  const sc = plotScan(S, p), rise = 1 + 0.2 * S.bought, r10 = v => Math.round(v / 10) * 10, parts = [];
+  parts.push(['Đất xây được: ' + sc.build + ' ô', r10((120 + sc.build * 1.6) * rise)]);
+  if (sc.gold) parts.push([sc.gold + ' mạch vàng', r10(sc.gold * 350 * rise)]);
+  if (sc.gem) parts.push([sc.gem + ' mạch đá quý', r10(sc.gem * 600 * rise)]);
+  if (sc.water >= 12) parts.push(['Có mặt nước', r10(80 * rise)]);
+  const folk = S.folk[p]; if (folk) parts.push(['Đền bù cho ' + folk + ' hộ dân đang ở đó', folk * 50]);
+  const total = parts.reduce((a, q) => a + q[1], 0), use = landUse(S), needPop = 50 + 60 * S.bought, pop = S.d ? S.d.pop : S.pop;
+  const conds = [
+    { t: 'Đã dùng ít nhất 40% đất đang có (đang dùng ' + Math.round(use * 100) + '%)', ok: use >= 0.4 },
+    { t: 'Thành phố có từ ' + needPop + ' dân (đang có ' + pop + ')', ok: pop >= needPop },
+    { t: 'Dân hạnh phúc từ 55 điểm thì dân vùng mới mới chịu nhập vào (đang ' + Math.round(S.happy) + ')', ok: S.happy >= 55 },
+    { t: 'Không có mảnh nào đang làm thủ tục', ok: !S.pend },
+    { t: 'Mảnh này nằm sát đất của em', ok: canBuy(S, p) }
+  ];
+  return { sc, parts, total, folk, conds, ok: conds.every(q => q.ok), weeks: 6 };
+}
+function buyPlot(S, p) { const q = landQuote(S, p); if (!q.ok || S.money < q.total) return false; S.money -= q.total; S.bought++; S.pend = { p, t: q.weeks }; return true; }
 function trade(S, mode, item, qty) {
   if (!S.d.anyOut) return { ok: 0, why: 'Chưa có đường thông ra cửa ngõ nên chưa buôn bán được' };
   if (mode === 'buy') { const c = PRICE.buy[item] * qty; if (S.money < c) return { ok: 0, why: 'Chưa đủ xu' }; S.money -= c; S.stock[item] += qty; return { ok: 1, xu: -c, q: qty }; }
@@ -528,7 +591,7 @@ function analyze(S) {
   if (ports) attach();
   const cov = { school: new Uint8Array(N), clinic: new Uint8Array(N), park: new Uint8Array(N), bus: new Uint8Array(N), stadium: new Uint8Array(N), police: new Uint8Array(N), fun: new Uint8Array(N), shop: new Uint8Array(N) }, dens = new Uint16Array(N);
   const poll = new Float32Array(N), load = new Float32Array(N);
-  let pop = 0, jobs = 0, cjobs = 0, ijobs = 0, anyOut = false, tradeCap = 0, upkeep = 0;
+  let pop = 0, jobs = 0, cjobs = 0, ijobs = 0, anyOut = false, tradeCap = 0, upkeep = 0, polluters = 0;
   for (const c of comps) if (c.out) { anyOut = true; for (const g of c.gates) tradeCap += S.road[g] === 2 ? 60 : 30; tradeCap += c.ports * 90; }
   /* lưới điện: nhà máy và trạm điện cách nhau không quá 10 ô thì tự nối dây */
   let pwSup = 0, pwUsed = 0; const nodes = S.list.filter(b => PR[b.k]), par = nodes.map((_, k) => k), find = a => { while (par[a] !== a) a = par[a] = par[par[a]]; return a; }, pairs = [], plinks = [], pcomps = [], pcm = new Map();
@@ -543,7 +606,8 @@ function analyze(S) {
     if (cov[b.k] && (b.k === 'park' || b.c >= 0)) stamp(cov[b.k], b.x, b.y, DEF[b.k].r, 1);
     if (b.k === 'C' && b.l && b.c >= 0) stamp(cov.shop, b.x, b.y, 4, 1);
     if (b.k === 'R' && b.p) stamp(dens, b.x, b.y, 5, b.p);
-    const ps = b.k === 'I' ? IPOL[b.l] : b.k === 'coal' ? 9 : (b.k === 'quarry' || b.k === 'gold' || b.k === 'gem') ? 2 : 0;
+    const ps = (b.k === 'I' ? IPOL[b.l] : b.k === 'coal' ? 9 : (b.k === 'quarry' || b.k === 'gold' || b.k === 'gem') ? 2 : 0) * (S.pol && S.pol.eco ? 0.75 : 1);
+    if (ps && b.c >= 0) polluters += b.k === 'coal' ? 4 : b.k === 'I' ? b.l : 1;
     if (ps && b.c >= 0) for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const nx = b.x + dx, ny = b.y + dy; if (!inb(nx, ny)) continue; const dd = Math.hypot(dx, dy); if (dd <= 4.3) poll[ix(nx, ny)] += ps * (1 - dd / 5); }
     if (b.k === 'R') pop += b.p;
     if (b.c >= 0 || b.k === 'site') { const j = jobsOf(b); jobs += j; if (b.k === 'C') cjobs += j; if (b.k === 'I') ijobs += j; }
@@ -556,18 +620,36 @@ function analyze(S) {
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (inb(x + dx, y + dy) && S.terr[ix(x + dx, y + dy)] === FOREST) f++;
     poll[i] = Math.max(0, poll[i] - f * 0.6);
   }
-  for (const b of S.list) {
-    let w = (b.k === 'R' ? b.p : 0) + (b.c >= 0 ? jobsOf(b) : 0); if (!w) continue;
-    if (cov.bus[ix(b.x, b.y)]) w *= 0.6;
-    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = b.x + dx, ny = b.y + dy; if (inb(nx, ny) && S.road[ix(nx, ny)]) load[ix(nx, ny)] += w; }
-    if (b.rd >= 0 && Math.max(Math.abs(b.rd % W - b.x), Math.abs((b.rd / W | 0) - b.y)) > 1) load[b.rd] += w;
+  /* xe cộ: người đi làm, đi chợ và xe hàng đều chạy theo đường ngắn nhất, nên dồn lại ở các trục chính */
+  {
+    const wr0 = 0.58 - 0.6 * (clamp(0.05 + S.tick / 48 * 0.008, 0.05, 0.25) - 0.05), oC = new Float32Array(N), oW = new Float32Array(N), oT = new Float32Array(N), dC = [], dW = [], dT = [];
+    const shareC = jobs ? clamp(cjobs / jobs, 0.15, 0.6) : 0.3;
+    for (const b of S.list) {
+      if (b.rd < 0) continue;
+      if (b.k === 'R') { if (b.p) { const t = b.p * wr0 * (cov.bus[ix(b.x, b.y)] ? 0.55 : 1); oC[b.rd] += t * shareC; oW[b.rd] += t * (1 - shareC); } continue; }
+      if (b.k === 'C') { if (b.l) dC.push(b.rd); continue; }
+      if (jobsOf(b) > 0 && b.k !== 'site') dW.push(b.rd);
+      const tk = b.k === 'I' ? IOUT[b.l] * 2 : (b.k === 'farm' || b.k === 'lumber' || b.k === 'quarry' || b.k === 'fish') ? 1.5 : (b.k === 'gold' || b.k === 'gem') ? 0.5 : 0; if (tk) oT[b.rd] += tk;
+      if (b.k === 'port') dT.push(b.rd);
+    }
+    for (const c of comps) for (const g of c.gates) dT.push(g);
+    const flow = (dst, org, wgt) => {
+      if (!dst.length) return; const par = new Int32Array(N).fill(-2), q = [];
+      for (const u of dst) if (par[u] === -2) { par[u] = -1; q.push(u); }
+      for (let h = 0; h < q.length; h++) { const u = q[h], x = u % W, y = u / W | 0; for (const [dx, dy] of D4) { const nx = x + dx, ny = y + dy; if (!inb(nx, ny)) continue; const v = ix(nx, ny); if (S.road[v] && par[v] === -2) { par[v] = u; q.push(v); } } }
+      const fl = new Float32Array(N); for (let h = q.length - 1; h >= 0; h--) { const u = q[h]; fl[u] += org[u]; if (par[u] >= 0) { fl[par[u]] += fl[u]; load[u] += fl[u] * wgt; } }
+    };
+    flow(dC, oC, 1); flow(dW, oW, 1); flow(dT, oT, 4);
+    for (let i = 0; i < N; i++) if (S.road[i]) load[i] /= S.road[i] === 2 ? 230 : 45;
   }
-  for (let i = 0; i < N; i++) if (S.road[i]) load[i] /= S.road[i] === 2 ? 320 : 90;
   for (const c of pcomps) pwUsed += c.used;
-  upkeep += nRoad * 0.02 + nAve * 0.06 + nBridge * 0.12;
-  const workers = Math.floor(pop * 0.55), staff = jobs ? Math.min(1, workers / jobs) : 0;
+  upkeep += nRoad * 0.02 + nAve * 0.06 + nBridge * 0.12 + S.bought * 1.5;
+  /* thành phố càng lâu năm càng nhiều người già: người đi làm ít dần */
+  const elder = clamp(0.05 + S.tick / 48 * 0.008, 0.05, 0.25), wr = 0.58 - 0.6 * (elder - 0.05);
+  const workers = Math.floor(pop * wr), staff = jobs ? Math.min(1, workers / jobs) : 0;
+  let cS = 0, cC = 0, pS = 0; for (const b of S.list) if (b.k === 'R' && b.p) { const i = ix(b.x, b.y); if (cov.school[i]) cS += b.p; if (cov.clinic[i]) cC += b.p; pS += poll[i] * b.p; }
   S.pop = pop;
-  return S.d = { comp, comps, cov, dens, poll, load, pop, jobs, cjobs, ijobs, workers, staff, unemp: workers - jobs > 3 ? (workers - jobs) / workers : 0, anyOut, tradeCap, ports, upkeep, pwSup, pwUsed, nRoad: nRoad + nAve, pcomps, pnet, plinks };
+  return S.d = { comp, comps, cov, dens, poll, load, pop, jobs, cjobs, ijobs, workers, staff, unemp: workers - jobs > 4 ? (workers - jobs) / workers : 0, anyOut, tradeCap, ports, upkeep, polluters, elder, wr, elderN: Math.round(pop * elder), kidsN: Math.round(pop * 0.2), unempN: Math.max(0, workers - jobs), schoolCov: pop ? cS / pop : 1, clinicCov: pop ? cC / pop : 1, avgPoll: pop ? pS / pop : 0, pwSup, pwUsed, nRoad: nRoad + nAve, pcomps, pnet, plinks };
 }
 
 /* ----- Điều kiện để một lô đất lên tầng ----- */
@@ -586,7 +668,7 @@ function needs(S, b) {
     if (nl >= 2) { r.push({ t: 'Nằm trong vùng có điện', ok: !!pc }); r.push({ t: 'Điện còn đủ chia', ok: pwOk }); r.push({ t: 'Có 30 người ở gần để mua hàng', ok: d.dens[i] >= 30 }); }
     if (nl >= 3) { r.push({ t: 'Gần đại lộ (trong 2 ô)', ok: hasAve }); r.push({ t: 'Có 150 người ở gần để mua hàng', ok: d.dens[i] >= 150 }); }
   } else {
-    if (nl >= 2) r.push({ t: 'Nằm trong vùng có điện', ok: !!pc }); r.push({ t: 'Điện còn đủ chia', ok: pwOk });
+    if (nl >= 2) { r.push({ t: 'Nằm trong vùng có điện', ok: !!pc }); r.push({ t: 'Điện còn đủ chia', ok: pwOk }); }
     if (nl >= 3) r.push({ t: 'Gần trường học (thợ giỏi)', ok: !!d.cov.school[i] });
   }
   return r;
@@ -601,22 +683,29 @@ function titleIdx(pop) { let k = 0; for (let i = 0; i < TITLES.length; i++) if (
 /* ----- Một tuần trôi qua ----- */
 function step(S) {
   const ev = []; S.tick++;
-  let d = analyze(S); const st = S.stock, fin = S.fin = { tax: 0, shop: 0, exp: 0, imp: 0, up: 0, theft: 0, tour: 0 };
+  let d = analyze(S); const st = S.stock, pol = S.pol || (S.pol = { tp: 1, tb: 1, eco: 0, wf: 1 });
+  const fin = S.fin = { tax: 0, shop: 0, exp: 0, imp: 0, up: 0, theft: 0, tour: 0, eco: 0, welf: 0 };
   S.flag = {}; const done = [];
+  /* năng suất: thiếu thợ, ốm đau, ít học đều làm cả thành phố làm ra ít của hơn */
+  const fH = clamp(1 - (d.pop >= 80 ? 0.16 * (1 - d.clinicCov) : 0) - Math.min(0.08, d.avgPoll * 0.012), 0.7, 1), fS = d.pop >= 120 ? 0.86 + 0.14 * d.schoolCov : 1;
+  const eff = d.staff * fH * fS, PV = { food: 1, wood: 1.5, stone: 2, goods: 3, gold: 30, gem: 90 };
+  let Y = 0, lostJam = 0, lostPw = 0, lostTax = 0;
+  const jammed = b => b.rd >= 0 && d.load[b.rd] > 1.2;
+  const make = (b, k, base) => { const jam = jammed(b), q = base * eff * (jam ? 0.6 : 1); st[k] += q; Y += q * PV[k]; b.jam = jam ? 1 : 0; if (jam) lostJam += base * eff * 0.4 * PV[k]; return q; };
   for (const b of S.list) {
     if (b.k === 'site') { b.l -= Math.max(0.3, d.staff); if (b.l <= 0) done.push(b); continue; }
     if (b.c < 0) continue; const i = ix(b.x, b.y);
-    if (b.k === 'resort') { b.q = quality(S, b); const clean = d.poll[i] < 2 ? 1 : d.poll[i] < 5 ? 0.4 : 0.1; b.inc = d.anyOut ? 12 * b.q * clean * (b.pw ? 1 : 0.5) * (0.4 + 0.6 * d.staff) : 0; fin.tour += b.inc; if (clean < 1) S.flag.dirtyResort = i + 1; continue; }
-    if (b.k === 'farm') st.food += (S.fert[i] ? 6 : 3) * d.staff;
-    else if (b.k === 'fish') st.food += 5 * b.q * d.staff;
-    else if (b.k === 'quarry') st.stone += 2 * d.staff;
+    if (b.k === 'resort') { b.q = quality(S, b); const clean = d.poll[i] < 2 ? 1 : d.poll[i] < 5 ? 0.4 : 0.1, full = d.anyOut ? 12 * b.q * clean * (b.pw ? 1 : 0.5) * (0.4 + 0.6 * d.staff) : 0; b.jam = jammed(b) ? 1 : 0; b.inc = full * (b.jam ? 0.7 : 1); lostJam += full - b.inc; fin.tour += b.inc; Y += b.inc; if (clean < 1) S.flag.dirtyResort = i + 1; continue; }
+    if (b.k === 'farm') make(b, 'food', S.fert[i] ? 6 : 3);
+    else if (b.k === 'fish') make(b, 'food', 5 * b.q);
+    else if (b.k === 'quarry') make(b, 'stone', 2);
     else if (b.k === 'gold' || b.k === 'gem') {
       const typ = b.k === 'gold' ? 1 : 2, veins = around(S, b.x, b.y, 1, j => S.ore[j] === typ && S.oreQ[j] > 0);
       if (!veins.length) { b.q = 0; S.flag.dry = i + 1; }
-      else { const out = (typ === 1 ? 0.5 : 0.2) * d.staff * (b.pw ? 1 : 0.3), j = veins[0]; b.q = b.pw ? 1 : 0.3; st[b.k] += out; S.oreQ[j] -= out; if (S.oreQ[j] <= 0) { S.oreQ[j] = 0; ev.push({ t: 'cut', i: j }); } }
+      else { const base = typ === 1 ? 0.5 : 0.2, j = veins[0]; b.q = b.pw ? 1 : 0.3; if (!b.pw) lostPw += base * 0.7 * PV[b.k]; const out = make(b, b.k, base * b.q); S.oreQ[j] -= out; if (S.oreQ[j] <= 0) { S.oreQ[j] = 0; ev.push({ t: 'cut', i: j }); } }
     }
     else if (b.k === 'lumber') {
-      const f = around(S, b.x, b.y, 2, j => S.terr[j] === FOREST); b.q = Math.min(1, f.length / 5); st.wood += 2.5 * b.q * d.staff;
+      const f = around(S, b.x, b.y, 2, j => S.terr[j] === FOREST); b.q = Math.min(1, f.length / 5); make(b, 'wood', 2.5 * b.q);
       if (!f.length) S.flag.noForest = 1;
       else if (Math.random() < 0.03 * d.staff) { const j = f[Math.random() * f.length | 0]; S.terr[j] = GRASS; S.mods[j] = GRASS; ev.push({ t: 'cut', i: j }); }
     }
@@ -624,22 +713,31 @@ function step(S) {
   for (const b of done) { const i = ix(b.x, b.y); if (b.p === 1) { S.terr[i] = GRASS; S.mods[i] = GRASS; st.stone += 6; st.fill += 1; } else { S.terr[i] = SAND; S.mods[i] = SAND; S.nav[i] = 0; S.river[i] = 0; } delB(S, b); ev.push({ t: 'built', i, p: b.p }); }
   const need = d.pop * 0.03;
   if (st.food >= need) st.food -= need; else { const sh = need - st.food; st.food = 0; if (d.anyOut && S.money > 0) { S.money -= sh * 1.2; fin.imp += sh * 1.2; if (sh * 1.2 > d.pop * 0.015) S.flag.foodImp = 1; } else S.flag.hungry = 1; }
+  /* thuế kinh doanh cao và phí khói làm xưởng làm ít hàng hơn một chút */
+  const bizOut = (pol.tb === 2 ? 0.9 : 1) * (pol.eco ? 0.94 : 1);
   for (const b of S.list) {
-    if (b.k !== 'I' || b.l < 1 || b.c < 0 || (IUSE[b.l] && !b.pw)) continue;
-    let out = IOUT[b.l] * d.staff, raw = out * 0.6, got = 0;
+    if (b.k !== 'I' || b.l < 1 || b.c < 0) continue;
+    if (IUSE[b.l] && !b.pw) { lostPw += IOUT[b.l] * 3; continue; }
+    const jam = jammed(b); b.jam = jam ? 1 : 0;
+    let out = IOUT[b.l] * eff * bizOut * (jam ? 0.6 : 1), raw = out * 0.6, got = 0;
+    if (jam) lostJam += IOUT[b.l] * eff * 0.4 * 3; lostTax += IOUT[b.l] * eff * (1 - bizOut) * 3;
     for (const [k, keep] of [['wood', 40], ['stone', 40], ['food', need * 10]]) { const q = Math.min(raw - got, Math.max(0, st[k] - keep)); if (q > 0) { st[k] -= q; got += q; } }
     if (got < raw - 1e-6) { const sh = raw - got; if (d.anyOut && S.money > 0) { S.money -= sh * 1.2; fin.imp += sh * 1.2; } else out *= 0.3 + 0.7 * got / raw; }
-    st.goods += out;
+    st.goods += out; Y += out * 3;
   }
-  let sold = Math.min(d.cjobs * d.staff * 0.35, d.pop * 0.07); const g = sold * 0.5;
+  /* an sinh: người già và người chưa có việc mà không có trợ cấp thì không dám tiêu tiền */
+  const U = d.unempN, E = d.elderN, ins = d.pop ? Math.min(0.5, (E + U) / d.pop) : 0, spend = [1 - ins * 0.7, 1 - ins * 0.2, 1.03][pol.wf];
+  let sold = Math.min(d.cjobs * eff * 0.35, d.pop * 0.07 * spend); const g = sold * 0.5;
   if (st.goods >= g) st.goods -= g; else { const sh = g - st.goods; st.goods = 0; if (d.anyOut && S.money > 0) { S.money -= sh * 2; fin.imp += sh * 2; if (sh > 0.4) S.flag.goodsImp = 1; } else { sold *= 0.4; if (d.pop >= 30) S.flag.noGoods = 1; } }
-  fin.shop = sold * 2.2; fin.tax = d.pop * 0.1;
+  fin.shop = sold * 2.2 * [0.6, 1, 1.35][pol.tb]; Y += sold * 2.2; fin.tax = d.pop * [0.05, 0.1, 0.15, 0.2][pol.tp];
+  fin.eco = pol.eco ? d.polluters * 0.5 : 0; fin.welf = pol.wf * (U * 0.2 + E * 0.1);
   let capX = d.tradeCap, exq = 0; const mult = d.ports ? 1.5 : 1;
   const sell = (k, keep, price) => { const q = Math.min(capX, Math.max(0, st[k] - keep)); if (q > 0) { st[k] -= q; capX -= q; fin.exp += q * price * mult; exq += q; } };
   if (d.anyOut) { sell('goods', 8 + d.pop * 0.02, 3); sell('stone', 80, 2); sell('wood', 80, 1.5); sell('food', need * 10 + 20, 1); }
-  const inc = fin.tax + fin.shop + fin.exp + fin.tour; fin.up = Math.min(d.upkeep, inc * 0.6); if (fin.up < d.upkeep - 0.5) S.flag.under = 1;
-  S.money = Math.max(0, S.money + inc - fin.up);
-  if (S.money < 25 && inc - fin.up - fin.imp < 2.5 && S.tick - (S.grantT || -99) >= 36) { S.grantT = S.tick; S.money += 150; ev.push({ t: 'grant', n: 150 }); }
+  const inc = fin.tax + fin.shop + fin.exp + fin.tour + fin.eco; fin.up = Math.min(d.upkeep, inc * 0.6); if (fin.up < d.upkeep - 0.5) S.flag.under = 1;
+  if (fin.welf > S.money + inc - fin.up) { fin.welf = Math.max(0, S.money + inc - fin.up); S.flag.welfShort = 1; }
+  S.money = Math.max(0, S.money + inc - fin.up - fin.welf); S.ins = ins; S.eff = { fH, fS, staff: d.staff };
+  if (S.money < 25 && inc - fin.up - fin.imp - fin.welf < 2.5 && S.tick - (S.grantT || -99) >= 36) { S.grantT = S.tick; S.money += 150; ev.push({ t: 'grant', n: 150 }); }
   if (exq > 0.5) ev.push({ t: 'export', q: exq });
 
   /* hài lòng */
@@ -651,36 +749,41 @@ function step(S) {
     if (b.pw) h += 10; if (d.cov.school[i]) h += 10; if (d.cov.clinic[i]) h += 10; if (d.cov.park[i]) h += 8; if (d.cov.bus[i]) h += 4;
     if (around(S, b.x, b.y, 2, j => S.terr[j] === FOREST || S.terr[j] === WATER).length) h += 6;
     if (d.cov.shop[i]) h += 5; if (d.cov.stadium[i]) h += 8; if (d.cov.fun[i]) h += 8;
+    h += [4, 0, -5, -12][pol.tp] + (pol.wf === 0 ? -ins * 30 : pol.wf === 1 ? -ins * 8 : 3);
     const bored = d.pop >= 200 && !d.cov.fun[i] && !d.cov.stadium[i] && !d.cov.park[i]; if (bored) h -= 6;
-    let cr = 0; if (b.p) { if (!d.cov.school[i] && d.pop >= 120) cr += 2; if (d.unemp > 0.2) cr += 2; if (d.dens[i] > 140) cr += 1; if (S.flag.hungry) cr += 1; if (d.cov.police[i]) cr -= 3; if (d.cov.park[i] || d.cov.stadium[i] || d.cov.fun[i]) cr -= 1; }
+    let cr = 0; if (b.p) { if (!d.cov.school[i] && d.pop >= 120) cr += 2; if (d.unemp > 0.2) cr += 2; if (d.dens[i] > 140) cr += 1; if (S.flag.hungry) cr += 1; if (pol.wf === 0 && ins > 0.2) cr += 1; if (d.cov.police[i]) cr -= 3; if (d.cov.park[i] || d.cov.stadium[i] || d.cov.fun[i]) cr -= 1; }
     b.cr = Math.max(0, cr); if (b.cr >= 2) { h -= Math.min(16, b.cr * 4); fin.theft += b.p * 0.012 * b.cr; ncrime++; }
     if ((S.flag.goodsImp || S.flag.noGoods) && d.cov.shop[i]) h -= 4;
     const jam = b.rd >= 0 && d.load[b.rd] > 1.2;
     h -= Math.min(30, d.poll[i] * 4); if (S.flag.hungry) h -= 15; if (d.unemp > 0.2) h -= 15; if (jam) h -= 10;
     b.h = clamp(h, 0, 100); hs += b.h * b.p; hp += b.p;
-    b.say = !b.p ? '' : S.flag.hungry ? 'hungry' : (b.cr >= 2 && !d.cov.school[i] && d.pop >= 120) ? 'truant' : b.cr >= 2 ? 'crime' : d.unemp > 0.2 ? 'nojob' : d.poll[i] >= 4 ? 'smoke' : (RUSE[b.l] && !b.pw) ? 'nopower' : jam ? 'jam' : (b.l >= 2 && !d.cov.school[i]) ? 'noschool' : (b.l >= 2 && !d.cov.clinic[i]) ? 'noclinic' : (b.l === 1 && b.p >= 3 && !b.pw) ? 'wantpower' : bored ? 'bored' : (b.l >= 1 && !d.cov.shop[i]) ? 'noshop' : ((S.flag.goodsImp || S.flag.noGoods) && d.cov.shop[i] && b.id % 3 === 0) ? 'pricey' : d.cov.fun[i] && b.id % 2 ? 'fun' : d.cov.park[i] ? 'park' : b.h >= 70 ? 'happy' : '';
+    b.say = !b.p ? '' : S.flag.hungry ? 'hungry' : (b.cr >= 2 && !d.cov.school[i] && d.pop >= 120) ? 'truant' : b.cr >= 2 ? 'crime' : (pol.tp === 3 && b.id % 3 === 0) ? 'taxhigh' : (pol.wf === 0 && ins > 0.15 && b.id % 4 === 0) ? 'poor' : d.unemp > 0.2 ? 'nojob' : d.poll[i] >= 4 ? 'smoke' : (RUSE[b.l] && !b.pw) ? 'nopower' : jam ? 'jam' : (b.l >= 2 && !d.cov.school[i]) ? 'noschool' : (b.l >= 2 && !d.cov.clinic[i]) ? 'noclinic' : (b.l === 1 && b.p >= 3 && !b.pw) ? 'wantpower' : bored ? 'bored' : (b.l >= 1 && !d.cov.shop[i]) ? 'noshop' : ((S.flag.goodsImp || S.flag.noGoods) && d.cov.shop[i] && b.id % 3 === 0) ? 'pricey' : d.cov.fun[i] && b.id % 2 ? 'fun' : d.cov.park[i] ? 'park' : b.h >= 70 ? 'happy' : '';
   }
   S.happy = hp ? hs / hp : 60; S.ncrime = ncrime;
   fin.theft = Math.min(fin.theft, S.money * 0.5); S.money -= fin.theft;
+  /* sổ ma sát kinh tế: mỗi tuần thành phố mất bao nhiêu của vì từng lý do */
+  fin.fr = { jam: lostJam, staff: d.staff < 1 && d.staff > 0 ? Y * (1 / Math.max(0.35, d.staff) - 1) : 0, sick: Y * (1 / fH - 1), skill: Y * (1 / fS - 1), power: lostPw, idle: U * 0.3, theft: fin.theft, imp: fin.imp, tax: lostTax };
 
   /* dân đến, dân đi (tăng cơ học) */
   const isOut = b => b.c >= 0 && d.comps[b.c].out;
-  const want = d.jobs / 0.55 * 1.06 + 6; let rd = want - d.pop, free = 0;
+  if (S.pend && --S.pend.t <= 0) { const p = S.pend.p; S.own[p] = 1; S.resettle = (S.resettle || 0) + S.folk[p] * 4; S.pend = null; ev.push({ t: 'land', p, folk: S.folk[p] }); }
+  const want = d.jobs / d.wr * 1.06 + 6; let rd = want - d.pop + (S.resettle || 0), free = 0;
   for (const b of Rl) {
     if (!isOut(b)) { if (b.p > 0) { const n = Math.max(1, Math.ceil(b.p * 0.15)); b.p -= n; ev.push({ t: 'leave', b, n }); } else if (b.l > 0) { b.l = 0; ev.push({ t: 'down', b }); } }
     else free += RCAP[b.l] - b.p;
   }
-  if (rd > 0 && d.anyOut && free > 0) {
-    let arr = Math.min(free, Math.max(1, Math.round(rd * 0.1 * clamp(S.happy / 60, 0.3, 1.4))), 3 + Math.floor(d.pop * 0.04));
+  const flee = (S.happy < 35 && d.pop > 20) || (pol.tp === 3 && S.happy < 50 && d.pop > 30);
+  if (rd > 0 && d.anyOut && free > 0 && !flee) {
+    let arr = Math.min(free, Math.max(1, Math.round(rd * 0.1 * [1.15, 1, 0.85, 0.6][pol.tp] * clamp(S.happy / 60, 0.3, 1.4))), 3 + Math.floor(d.pop * 0.04));
     const open = Rl.filter(b => isOut(b) && b.p < RCAP[b.l]);
-    while (arr > 0 && open.length) { const k = Math.random() * open.length | 0, b = open[k], n = Math.min(arr, RCAP[b.l] - b.p, 1 + (Math.random() * 4 | 0)); b.p += n; arr -= n; free -= n; ev.push({ t: 'arrive', b, n }); if (b.p >= RCAP[b.l]) open.splice(k, 1); }
-  } else if (rd < -6 || (S.happy < 35 && d.pop > 20)) {
+    while (arr > 0 && open.length) { const k = Math.random() * open.length | 0, b = open[k], n = Math.min(arr, RCAP[b.l] - b.p, 1 + (Math.random() * 4 | 0)); b.p += n; arr -= n; free -= n; if (S.resettle > 0) S.resettle = Math.max(0, S.resettle - n); ev.push({ t: 'arrive', b, n }); if (b.p >= RCAP[b.l]) open.splice(k, 1); }
+  } else if (rd < -6 || flee) {
     let lv = rd < -6 ? Math.ceil(-rd * 0.05) : Math.ceil(d.pop * 0.02);
     const full = Rl.filter(b => b.p > 0).sort((a, b) => a.h - b.h);
     for (const b of full) { if (lv <= 0) break; const n = Math.min(lv, b.p, 3); b.p -= n; lv -= n; ev.push({ t: 'leave', b, n }); }
   }
   /* nhà, cửa hàng, xưởng tự mọc */
-  const K = 3 + Math.floor(lots.length / 10), popNow = d.pop;
+  const K = 3 + Math.floor(lots.length / 10), popNow = d.pop, bm = [1.2, 1, 0.72][pol.tb], im = bm * (pol.eco ? 0.95 : 1);
   for (let n = 0; n < K && lots.length; n++) {
     const b = lots[Math.random() * lots.length | 0];
     if (useOf(b.k, b.l) && !b.pw) { if (++b.dark > 6) { b.l--; b.dark = 0; if (b.k === 'R') b.p = Math.min(b.p, RCAP[b.l]); ev.push({ t: 'down', b }); } continue; } else b.dark = 0;
@@ -693,14 +796,14 @@ function step(S) {
     } else {
       if (d.jobs > d.workers * 1.3 + 4) continue;
       const bi = ix(b.x, b.y), local = b.k === 'C' && b.l === 0 && d.dens[bi] >= 15 && !d.cov.shop[bi];
-      const dem = b.k === 'C' ? popNow * 0.2 - d.cjobs : popNow * 0.3 + (d.anyOut ? 8 : 0) - d.ijobs; if (dem <= 0 && !local) continue;
+      const dem = b.k === 'C' ? popNow * 0.2 * bm - d.cjobs : (popNow * 0.3 + (d.anyOut ? 8 : 0)) * im - d.ijobs; if (dem <= 0 && !local) continue;
       const tab = b.k === 'C' ? CJOB : IJOB;
       if (b.l === 0 || (b.l < 3 && needs(S, b).every(q => q.ok) && payMat(S, b.l + 1))) { const dj = tab[b.l + 1] - tab[b.l]; d.jobs += dj; if (b.k === 'C') d.cjobs += dj; else d.ijobs += dj; up(); }
     }
   }
-  S.rd = rd; S.free = free;
+  S.rd = rd; S.free = free; if (S.resettle > 0 && free <= 0) S.flag.resettle = 1;
   { let eC = 0, eI = 0; for (const b of lots) { if (b.l === 0 && b.c >= 0) { if (b.k === 'C') eC++; else if (b.k === 'I') eI++; } }
-    S.dem = { R: clamp(Math.ceil((rd - free) / 8), 0, 3), C: clamp(Math.ceil((popNow * 0.2 - d.cjobs - eC * 3) / 5), 0, 3), I: clamp(Math.ceil((popNow * 0.3 + (d.anyOut ? 8 : 0) - d.ijobs - eI * 6) / 7), 0, 3) }; }
+    S.dem = { R: clamp(Math.ceil((rd - free) / 8), 0, 3), C: clamp(Math.ceil((popNow * 0.2 * bm - d.cjobs - eC * 3) / 5), 0, 3), I: clamp(Math.ceil(((popNow * 0.3 + (d.anyOut ? 8 : 0)) * im - d.ijobs - eI * 6) / 7), 0, 3) }; }
   d = analyze(S);
   S.fins.push(fin); if (S.fins.length > 4) S.fins.shift();
   if (S.tick % 4 === 0) { S.hist.push(d.pop); if (S.hist.length > 144) S.hist.shift(); }
@@ -769,13 +872,20 @@ function advisorAll(S) {
   if (bored >= 4) out.push({ t: 'Dân buồn chán', m: bored + ' nhà không có chỗ nào để ăn uống, vui chơi, nhảy múa. Đặt khu vui chơi hoặc công viên gần đây.', tool: 'fun', at: boredAt });
   if (noSch >= 3) out.push({ t: 'Cần trường học', m: noSch + ' nhà chưa gần trường. Có trường và trạm y tế thì mới mọc chung cư.', tool: 'school', at: schAt });
   if (noCli >= 3) out.push({ t: 'Cần trạm y tế', m: noCli + ' nhà chưa gần trạm y tế.', tool: 'clinic', at: cliAt });
+  { const fr = S.fin && S.fin.fr, pol = S.pol || {}, incM = S.fin ? S.fin.tax + S.fin.shop + S.fin.exp + S.fin.tour : 0;
+    if (fr && fr.jam > 3 && fr.jam > incM * 0.06) out.push({ t: 'Tắc đường đang làm mất của', m: 'Xe hàng và thợ bị kẹt nên mỗi tháng thành phố mất khoảng ' + Math.round(fr.jam * 4) + ' xu. Nâng đường này thành đại lộ và đặt thêm bến xe buýt.', tool: 'ave', at: jamAt });
+    if (fr && fr.sick > 3 && fr.sick > incM * 0.05) out.push({ t: 'Thợ hay ốm phải nghỉ làm', m: 'Nhiều nhà ở xa trạm y tế nên mỗi tháng thành phố mất khoảng ' + Math.round(fr.sick * 4) + ' xu. Xây thêm trạm y tế, giảm khói bụi.', tool: 'clinic', at: cliAt >= 0 ? cliAt : undefined });
+    if (pol.wf === 0 && S.ins > 0.15 && d.pop >= 60) out.push({ t: 'Người già, người mất việc đang khó khăn', m: 'Không có trợ cấp nên họ không dám tiêu tiền: cửa hàng ế, trộm vặt tăng. Vào Tòa thị chính xem lại phần an sinh.', act: 'hall' });
+    if (pol.tp === 3 && S.happy < 55) out.push({ t: 'Thuế cao quá', m: 'Dân đang tính chuyển đi vì thuế rất cao. Vào Tòa thị chính giảm thuế, hoặc tìm cách khác để có xu.', act: 'hall' });
+    if (f.welfShort) out.push({ t: 'Không đủ xu trả trợ cấp', m: 'Thành phố hứa trợ cấp nhưng quỹ không đủ. Vào Tòa thị chính tăng thuế, hoặc mở thêm việc làm để bớt người cần trợ cấp.', act: 'hall' }); }
   if (jam >= 3) out.push({ t: 'Đường đang kẹt', m: 'Chỗ đông dân cần đại lộ và bến xe buýt.', tool: 'ave', at: jamAt });
   if (grow && wantAve >= 3) out.push({ t: 'Nhà muốn thành chung cư', m: 'Chung cư chỉ mọc gần đại lộ. Nâng đường trước nhà này thành đại lộ.', tool: 'ave', at: aveAt });
   if (grow && wantTower >= 2) out.push({ t: 'Chung cư muốn thành cao ốc', m: 'Cao ốc cần công viên, bến xe buýt ở gần và không khí sạch. Đặt ' + (towerTool === 'park' ? 'công viên' : 'bến xe buýt') + ' gần đây.', tool: towerTool, at: towerAt });
   if (f.mat) out.push({ t: 'Thiếu gỗ, đá để lên tầng', m: 'Nhà muốn lên tầng nhưng kho hết gỗ hoặc đá. Mở Chợ để mua, hoặc lập trại gỗ, mỏ đá.', act: 'market' });
   if (f.noForest) out.push({ t: 'Rừng bị chặt hết', m: 'Trại gỗ không còn cây. Trồng lại cây quanh trại gỗ.', tool: 'tree' });
   if (!d.ports && d.pop >= 150 && S.nav.some(v => v)) out.push({ t: 'Mở cảng', m: 'Bản đồ có đường thủy. Cảng sát nước bán hàng được giá gấp rưỡi.', tool: 'port' });
-  { let used = 0, tot = 0; for (let i = 0; i < N; i++) { if (!S.own[plotOf(i % W, i / W | 0)] || S.terr[i] === WATER || S.terr[i] === ROCK) continue; tot++; if (S.road[i] || S.b[i]) used++; } if (tot && used / tot > 0.55 && S.bought < NP - 9) out.push({ t: 'Đất sắp chật', m: 'Thành phố đã dùng hơn nửa số đất. Dùng nút Mua đất để mở rộng bản đồ (đang giá ' + landCost(S) + ' xu một mảnh).', tool: 'land' }); }
+  if (f.resettle) out.unshift({ t: 'Dân tái định cư chưa có nhà', m: 'Còn ' + S.resettle + ' người ở mảnh đất mới mua đang chờ chỗ ở. Tô thêm khu nhà ở màu vàng cho họ.', tool: 'R' });
+  if (S.bought < NP - 9 && !S.pend && landUse(S) > 0.55) out.push({ t: 'Đất sắp chật', m: 'Thành phố đã dùng hơn nửa số đất. Vào Đất đai, chọn Mua đất rồi bấm vào mảnh muốn mua để xem giá và điều kiện.', tool: 'land' });
   if (S.rd > 3 && S.free <= 0) out.push({ t: 'Đang xây nhà mới', m: 'Lô đất vàng đang mọc nhà. Nhớ có việc làm thì người mới đến.' });
   if (!out.length) out.push({ t: 'Thành phố đang lớn đều', m: 'Giỏi lắm! Bấm vào từng ngôi nhà để xem nó cần gì để lên tầng.' });
   return out;
@@ -783,12 +893,12 @@ function advisorAll(S) {
 function advisor(S, k) { const a = advisorAll(S), u = []; for (const q of a) { if (u.length < 3 && !u.some(z => z.tool === q.tool && z.act === q.act)) u.push(q); } return u[(k || 0) % u.length]; }
 
 /* ----- Lưu / mở lại ----- */
-function ser(S) { const oq = {}; for (let i = 0; i < N; i++) if (S.ore[i]) oq[i] = Math.round(S.oreQ[i] * 10) / 10; return { v: 2, seed: S.seed, name: S.name, money: Math.round(S.money), stock: S.stock, tick: S.tick, hist: S.hist, mile: S.mile, happy: S.happy, grantT: S.grantT || 0, mods: S.mods, own: Array.from(S.own).join(''), bought: S.bought, oreQ: oq, road: Array.from(S.road).join(''), b: S.list.map(b => [b.k, b.x, b.y, b.l, b.p]) }; }
+function ser(S) { const oq = {}; for (let i = 0; i < N; i++) if (S.ore[i]) oq[i] = Math.round(S.oreQ[i] * 10) / 10; return { v: 2, seed: S.seed, name: S.name, money: Math.round(S.money), stock: S.stock, tick: S.tick, hist: S.hist, mile: S.mile, happy: S.happy, grantT: S.grantT || 0, mods: S.mods, own: Array.from(S.own).join(''), bought: S.bought, pend: S.pend, resettle: S.resettle || 0, pol: S.pol, oreQ: oq, road: Array.from(S.road).join(''), b: S.list.map(b => [b.k, b.x, b.y, b.l, b.p]) }; }
 function deser(o) {
   const S = newState(o.seed, o.name, true);
   for (const k in o.mods) { S.terr[+k] = o.mods[k]; if (o.mods[k] !== WATER) { S.nav[+k] = 0; S.river[+k] = 0; } } S.mods = o.mods || {};
   for (let i = 0; i < N; i++) S.road[i] = +o.road[i] || 0;
-  for (let p = 0; p < NP; p++) S.own[p] = +o.own[p] || 0; S.bought = o.bought || 0;
+  for (let p = 0; p < NP; p++) S.own[p] = +o.own[p] || 0; S.bought = o.bought || 0; S.pend = o.pend || null; S.resettle = o.resettle || 0; S.pol = Object.assign({ tp: 1, tb: 1, eco: 0, wf: 1 }, o.pol);
   for (const k in o.oreQ) S.oreQ[+k] = o.oreQ[k];
   for (const [k, x, y, l, p] of o.b) if (DEF[k] && inb(x, y)) addB(S, k, x, y, l, p);
   S.money = o.money; S.stock = Object.assign({ food: 0, wood: 0, stone: 0, goods: 0, gold: 0, gem: 0, fill: 0 }, o.stock); S.tick = o.tick; S.hist = o.hist || []; S.mile = o.mile || 0; S.happy = o.happy || 60; S.grantT = o.grantT || 0;
@@ -849,7 +959,7 @@ const TOOLTIP = {
   port: 'Phải sát biển hoặc sông thông ra ngoài. Có cảng, hàng bán được giá gấp rưỡi.',
   stadium: 'Cả vùng rộng quanh sân đều vui hẳn lên. Rất đắt, dành cho thành phố đã giàu.',
   doze: 'Kéo để phá đường, công trình hoặc chặt cây. Phá cũng tốn xu: đường 4, đại lộ 8, nhà 5. Lỡ tay thì bấm Hoàn tác.',
-  land: 'Bấm vào mảnh đất mờ nằm sát đất của em để mua. Càng mua nhiều, mảnh sau càng đắt.',
+  land: 'Bấm vào mảnh đất mờ để xem giá và điều kiện. Đất có vàng, đá quý thì đắt. Phải đền bù cho dân đang ở đó và chờ làm thủ tục.',
   sub: 'Điện chỉ tới những nhà nằm trong vòng tròn vàng. Đặt trạm cách nhà máy hoặc trạm khác không quá 10 ô để dây tự nối.',
   police: 'Giữ an ninh cho cả vùng quanh đồn, bớt trộm vặt.',
   gold: 'Đặt sát mạch vàng lấp lánh. Cần điện mới đào nhanh. Vàng vào kho, em mang ra Chợ bán.',
@@ -859,7 +969,7 @@ const TOOLTIP = {
   flat: 'San phẳng núi đá từ rìa vào. Tốn 60 xu và 6 thợ làm nhiều tuần. Xong được đất bằng, 6 đá và 1 xe đất đá.',
   fill: 'Lấp nước từ sát bờ ra. Tốn 40 xu, 1 xe đất đá (có được khi phá núi) và 6 thợ làm nhiều tuần.'
 };
-const SAY = { hungry: 'Đói quá, thiếu gạo với cá!', nojob: 'Nhà mình chưa tìm được việc.', smoke: 'Khói bay vào nhà, khó thở quá!', nopower: 'Mất điện rồi!', wantpower: 'Giá mà có điện để xây thêm tầng.', jam: 'Đường trước nhà kẹt cứng.', noschool: 'Con mình phải đi học xa quá.', noclinic: 'Ốm thì biết khám ở đâu?', noshop: 'Đi chợ xa quá.', park: 'Chiều nào cũng ra công viên chơi.', happy: 'Sống ở đây thích thật!', truant: 'Con mình không có trường để đi học.', crime: 'Khu này hay bị mất trộm!', pricey: 'Hàng gì cũng đắt vì phải chở từ xa về.', bored: 'Chẳng có chỗ nào để vui chơi, nhảy múa.', fun: 'Tối nay cả nhà đi đu quay, nghe hát!' };
+const SAY = { hungry: 'Đói quá, thiếu gạo với cá!', nojob: 'Nhà mình chưa tìm được việc.', smoke: 'Khói bay vào nhà, khó thở quá!', nopower: 'Mất điện rồi!', wantpower: 'Giá mà có điện để xây thêm tầng.', jam: 'Đường trước nhà kẹt cứng.', noschool: 'Con mình phải đi học xa quá.', noclinic: 'Ốm thì biết khám ở đâu?', noshop: 'Đi chợ xa quá.', park: 'Chiều nào cũng ra công viên chơi.', happy: 'Sống ở đây thích thật!', taxhigh: 'Thuế cao quá, nhà mình tính chuyển đi nơi khác.', poor: 'Nhà có người già, người mất việc mà không có trợ cấp.', truant: 'Con mình không có trường để đi học.', crime: 'Khu này hay bị mất trộm!', pricey: 'Hàng gì cũng đắt vì phải chở từ xa về.', bored: 'Chẳng có chỗ nào để vui chơi, nhảy múa.', fun: 'Tối nay cả nhà đi đu quay, nghe hát!' };
 const GOODSAY = { park: 1, happy: 1, fun: 1 };
 const ZC = { R: '#f2b632', C: '#e5484d', I: '#8b5cf6' };
 const TERR_INFO = ['', 'Bãi cát ven biển. Xây được nhà và đường, nhưng không trồng lúa.', 'Đồng cỏ bằng phẳng. Xây gì cũng được.', 'Rừng. Trại gỗ đặt gần đây sẽ có gỗ. Rừng còn lọc khói, nhà gần rừng vui hơn.', 'Đồi cao lộng gió. Điện gió ở đây mạnh gấp đôi.', 'Núi đá. Không xây được, nhưng mỏ đá đặt sát núi sẽ lấy được đá.'];
@@ -1076,7 +1186,7 @@ function toolIcon(cn, id) {
 }
 let tab = 0, dragScrolled = false;
 const groupOf = id => GROUPS.findIndex(g => g[1].some(t => t[0] === id));
-const priceText = (id, cost) => id === 'road' ? '5 xu, 1 đá' : id === 'ave' ? '15 xu, 2 đá' : id === 'doze' ? 'từ 1 xu' : id === 'market' ? 'mua và bán' : id === 'land' ? (S ? landCost(S) + ' xu' : '') : cost ? fmt(cost) + ' xu' : '\u00a0';
+const priceText = (id, cost) => id === 'road' ? '5 xu, 1 đá' : id === 'ave' ? '15 xu, 2 đá' : id === 'doze' ? 'từ 1 xu' : id === 'market' ? 'mua và bán' : id === 'land' ? 'xem giá' : cost ? fmt(cost) + ' xu' : '\u00a0';
 function buildBar() {
   const tb = $('tabs'); tb.innerHTML = '';
   GROUPS.forEach((g, k) => { const b = document.createElement('button'); b.className = 'tab'; b.id = 'tab_' + k; b.textContent = g[0]; b.onclick = () => { if (dragScrolled) return; tab = k; buildTools(); snd(600, 0.04); }; tb.append(b); });
@@ -1111,6 +1221,32 @@ function setTool(id) {
   setTip(TOOLNAME[id][1], TOOLTIP[id]); toolTipUntil = now + 8;
 }
 
+/* ----- tòa thị chính: thuế, phí, an sinh ----- */
+const POLS = [
+  ['tp', 'Thuế của dân', ['Thấp 5%', 'Vừa 10%', 'Cao 15%', 'Rất cao 20%'], k => 'Thu khoảng ' + fmt(S.d.pop * [0.05, 0.1, 0.15, 0.2][k] * 4) + ' xu mỗi tháng. ' + ['Dân vui hơn, người nơi khác thích chuyển đến.', 'Mức bình thường.', 'Dân kém vui, người chuyển đến ít đi.', 'Dân rất bực, nhiều nhà sẽ bỏ đi.'][k]],
+  ['tb', 'Thuế kinh doanh', ['Thấp', 'Vừa', 'Cao'], k => ['Thu ít, nhưng nhiều cửa hàng và xưởng muốn mở: thêm việc làm.', 'Mức bình thường.', 'Thu nhiều, nhưng cửa hàng và xưởng mở ít đi, làm ra ít hàng hơn: bớt việc làm.'][k]],
+  ['eco', 'Phí khói bụi', ['Không thu', 'Có thu'], k => k ? 'Xưởng có khói phải trả khoảng ' + fmt(S.d.polluters * 2) + ' xu mỗi tháng. Khói giảm một phần tư, nhưng xưởng làm ra ít hàng hơn một chút.' : 'Xưởng xả khói không mất gì. Nhà ở gần xưởng phải chịu.'],
+  ['wf', 'An sinh xã hội', ['Không trợ cấp', 'Trợ cấp vừa', 'Trợ cấp đầy đủ'], k => 'Đang có ' + fmt(S.d.elderN) + ' người già và ' + fmt(S.d.unempN) + ' người chưa có việc. ' + ['Không tốn xu, nhưng họ không dám tiêu tiền nên cửa hàng ế, dân kém vui, trộm vặt tăng.', 'Chi khoảng ' + fmt((S.d.unempN * 0.2 + S.d.elderN * 0.1) * 4) + ' xu mỗi tháng. Họ đủ sống.', 'Chi khoảng ' + fmt((S.d.unempN * 0.2 + S.d.elderN * 0.1) * 8) + ' xu mỗi tháng. Họ yên tâm tiêu tiền, cửa hàng bán chạy, dân vui hơn.'][k]]
+];
+function fillHall() {
+  const el = $('hallBody'); el.innerHTML = '';
+  for (const [key, name, opts, eff] of POLS) {
+    const h = document.createElement('h2'); h.textContent = name; const seg = document.createElement('div'); seg.className = 'seg';
+    opts.forEach((o, k) => { const b = document.createElement('button'); b.textContent = o; b.className = S.pol[key] === k ? 'on' : ''; b.onclick = () => { S.pol[key] = k; analyze(S); updateHud(); fillHall(); saveAt = now + 1; snd(620, 0.06); }; seg.append(b); });
+    const p = document.createElement('p'); p.textContent = eff(S.pol[key]); el.append(h, seg, p);
+  }
+  const n = Math.max(1, S.fins.length), net = S.fins.reduce((a, f) => a + f.tax + f.shop + f.exp + (f.tour || 0) + (f.eco || 0) - f.imp - f.up - (f.theft || 0) - (f.welf || 0), 0) * 4 / n;
+  $('hallNet').textContent = 'Tháng vừa rồi thành phố ' + (net >= 0 ? 'dư ' : 'thiếu ') + fmt(Math.abs(net)) + ' xu. Đổi chính sách xong, vài tuần sau mới thấy rõ kết quả.';
+}
+function openHall() { if (!S.pol) S.pol = { tp: 1, tb: 1, eco: 0, wf: 1 }; fillHall(); $('dlgHall').hidden = false; }
+const FRM = { jam: ['Tắc đường', 'Xe hàng và thợ bị kẹt. Làm đại lộ, đặt bến xe buýt.'], staff: ['Thiếu thợ', 'Chỗ làm nhiều hơn người làm. Thêm nhà ở để đón người đến.'], sick: ['Ốm đau', 'Nhà xa trạm y tế hoặc nhiều khói. Thêm trạm y tế, cây xanh.'], skill: ['Ít được học', 'Nhiều nhà xa trường nên thợ làm chậm. Thêm trường học.'], power: ['Mất điện', 'Xưởng, mỏ không có điện. Thêm nhà máy điện, trạm điện.'], idle: ['Thất nghiệp', 'Có người mà không có việc. Thêm xưởng, cửa hàng.'], theft: ['Trộm vặt', 'Cần trường học, việc làm, đồn công an, trợ cấp.'], imp: ['Phải mua từ ngoài', 'Tự làm ra lương thực và hàng hóa thì đỡ tốn.'], tax: ['Thuế, phí làm xưởng chậm lại', 'Giảm thuế kinh doanh thì xưởng làm nhiều hơn, nhưng thu ít đi.'] };
+function fillFriction() {
+  const n = Math.max(1, S.fins.length), v = {}; for (const f of S.fins) if (f.fr) for (const k in f.fr) v[k] = (v[k] || 0) + f.fr[k] * 4 / n;
+  const rows = Object.keys(FRM).map(k => [k, v[k] || 0]).filter(r => r[1] >= 1).sort((a, b) => b[1] - a[1]), tot = rows.reduce((a, r) => a + r[1], 0), mx = rows.length ? rows[0][1] : 1;
+  $('stFrSum').textContent = rows.length ? 'Mỗi tháng thành phố mất khoảng ' + fmt(tot) + ' xu vì những thứ dưới đây. Sửa cái to nhất trước.' : 'Chưa có gì cản trở đáng kể. Thành phố đang chạy trơn tru.';
+  $('stFr').innerHTML = rows.map(r => '<div class="fr"><span><b>' + FRM[r[0]][0] + '</b><small>' + FRM[r[0]][1] + '</small></span><i style="--w:' + Math.round(r[1] / mx * 100) + '%"></i><b>−' + fmt(r[1]) + '</b></div>').join('');
+}
+
 /* ----- chợ vật liệu ----- */
 const MK = [['stone', 'Đá', '#9aa2aa', 'làm đường, xây chung cư', 1], ['wood', 'Gỗ', '#a9774a', 'lên tầng, làm cầu', 1], ['food', 'Lương thực', '#86c45a', 'nuôi dân', 1], ['goods', 'Hàng hóa', '#8b5cf6', 'do xưởng làm ra', 0], ['gold', 'Vàng', '#f6c945', 'đào ở mỏ vàng', 0], ['gem', 'Đá quý', '#f06bb5', 'đào ở mỏ đá quý', 0], ['fill', 'Đất đá lấp biển', '#b9a27a', 'phá núi thì có, mua thì đắt', 1]];
 function fillMarket() {
@@ -1132,13 +1268,24 @@ function doTrade(mode, item, qty) {
   fillMarket();
 }
 function openMarket() { $('mkMsg').textContent = S.d.anyOut ? 'Xe hàng ra vào qua cửa ngõ. Có cảng thì vàng, đá quý bán được giá hơn.' : 'Chưa có đường thông ra cửa ngõ nên chợ chưa họp được.'; fillMarket(); $('dlgMarket').hidden = false; }
+const landQ = new Map(); let landP = -1;
+function lq(p) { let q = landQ.get(p); if (!q) { q = landQuote(S, p); landQ.set(p, q); } return q; }
 function buyLand(t) {
-  if (!inb(t.x, t.y)) return; const p = plotOf(t.x, t.y), cx = (p % PW + 0.5) * PLOT - 0.5, cy = ((p / PW | 0) + 0.5) * PLOT;
+  if (!inb(t.x, t.y)) return; const p = plotOf(t.x, t.y);
   if (S.own[p]) { addFloat(t.x, t.y, 'Đất này của em rồi', '#14304a'); return; }
-  if (!canBuy(S, p)) { addFloat(t.x, t.y, 'Phải mua mảnh sát đất của em trước', '#d9412f'); snd(170, 0.1, 'square', 0.03); return; }
-  const cost = landCost(S); if (S.money < cost) { addFloat(cx, cy, 'Chưa đủ xu, cần ' + fmt(cost), '#d9412f'); snd(170, 0.1, 'square', 0.03); return; }
-  if (buyPlot(S, p)) { changed(); buildTools(); toast('Đã mở rộng bản đồ!', 'Mảnh tiếp theo giá ' + fmt(landCost(S)) + ' xu'); toastT = now + 2.2; [523, 784].forEach((f, k) => setTimeout(() => snd(f, 0.2, 'triangle', 0.07), k * 120)); }
+  if (S.pend && S.pend.p === p) { addFloat(t.x, t.y, 'Đang làm thủ tục, còn ' + S.pend.t + ' tuần', '#14304a'); return; }
+  landQ.delete(p); const q = lq(p), sc = q.sc; landP = p;
+  $('ldDesc').textContent = 'Mảnh này có ' + sc.build + ' ô xây được' + (sc.forest > 20 ? ', nhiều rừng' : '') + (sc.fert > 20 ? ', đất màu mỡ' : '') + (sc.gold ? ', ' + sc.gold + ' mạch vàng' : '') + (sc.gem ? ', ' + sc.gem + ' mạch đá quý' : '') + (q.folk ? '. Đang có ' + q.folk + ' hộ dân sống ở đó.' : '. Chưa có ai ở.');
+  $('ldParts').innerHTML = q.parts.map(r => '<span>' + r[0] + '</span><b>' + fmt(r[1]) + ' xu</b>').join('') + '<span><b>Tổng cộng</b></span><b>' + fmt(q.total) + ' xu</b>';
+  $('ldConds').innerHTML = q.conds.map(r => '<li class="' + (r.ok ? 'ok' : '') + '">' + r.t + '</li>').join('') + '<li class="' + (S.money >= q.total ? 'ok' : '') + '">Đủ ' + fmt(q.total) + ' xu (đang có ' + fmt(Math.floor(S.money)) + ')</li>';
+  $('ldNote').textContent = 'Trả tiền xong phải chờ ' + q.weeks + ' tuần làm thủ tục mới nhận đất. Mỗi mảnh đã mua tốn thêm 6 xu thuế đất mỗi tháng.' + (q.folk ? ' ' + q.folk * 4 + ' người ở đó sẽ thành dân của em và cần có nhà.' : '');
+  const b = $('ldBuy'); b.disabled = !(q.ok && S.money >= q.total); b.textContent = 'Mua · ' + fmt(q.total) + ' xu'; $('dlgLand').hidden = false; snd(660, 0.05);
 }
+$('ldNo').onclick = () => { $('dlgLand').hidden = true; };
+$('ldBuy').onclick = () => {
+  if (landP < 0 || !buyPlot(S, landP)) { snd(170, 0.1, 'square', 0.03); return; }
+  $('dlgLand').hidden = true; changed(); toast('Đã trả tiền, đang làm thủ tục', 'Khoảng 6 tuần nữa em sẽ nhận được đất'); toastT = now + 2.6; snd(587, 0.15);
+};
 
 /* ----- âm thanh nhỏ ----- */
 function snd(f, d, type, v) { if (!soundOn) return; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime; o.type = type || 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(v || 0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (d || 0.08)); o.connect(g).connect(actx.destination); o.start(t); o.stop(t + (d || 0.08)); } catch (e) { } }
@@ -1235,14 +1382,15 @@ function tick() {
       for (let k = 0; k < 2 && n + k < Math.min(12, 2 + e.q / 6) && cache.prod.length; k++) { const b = pick(cache.prod), g = gateOf(b), port = cache.ports.find(p => p.c === b.c), to = port && (g < 0 || Math.random() < 0.5) ? port.rd : g; if (to >= 0 && to !== b.rd) mkAgent('truck', bfs(b.rd, roadPass, i => i === to), { cargo: pick(['#e9e4d6', '#caa873', '#b9bec3', '#8fd0ee']) }); }
       if (cache.ports.length) { let s = 0; for (const a of agents) if (a.type === 'ship') s++; if (s < cache.ports.length * 2 && Math.random() < 0.6) spawnShip(pick(cache.ports), Math.random() < 0.4); }
     }
+    else if (e.t === 'land') { landQ.clear(); hint = null; toast('Đã nhận đất mới!', e.folk ? e.folk * 4 + ' người đang ở đó thành dân của em. Nhớ tô đất ở cho họ' : 'Bản đồ của em đã rộng thêm'); toastT = now + 3.5; [523, 659, 784].forEach((f, k) => setTimeout(() => snd(f, 0.2, 'triangle', 0.07), k * 120)); }
     else if (e.t === 'grant') { toast('Tỉnh gửi ' + e.n + ' xu giúp thành phố', 'Muốn tự có xu: mở xưởng, ruộng, trại gỗ để có hàng bán'); snd(587, 0.2); }
     else if (e.t === 'mile') { toast(S.name + ' đã thành ' + e.title + '!', fmt(S.d.pop) + ' người đang sống ở đây'); [523, 659, 784, 1047].forEach((f, k) => setTimeout(() => snd(f, 0.25, 'triangle', 0.07), k * 130)); for (let k = 0; k < 70; k++) conf.push({ x: Math.random() * vw, y: -20 - Math.random() * vh * 0.4, vx: (Math.random() - 0.5) * 60, vy: 120 + Math.random() * 160, r: Math.random() * 6, col: pick(['#ffc531', '#e5484d', '#8b5cf6', '#2f9e5b', '#3b82c4']) }); }
   }
-  updateHud(); if (S.tick % 8 === 0) save(); if (!$('dlgStats').hidden) fillStats(); if (!$('dlgMarket').hidden) fillMarket(); if (sel && !$('info').hidden) showInfo(sel.x, sel.y);
+  updateHud(); if (S.tick % 8 === 0) save(); if (!$('dlgStats').hidden) fillStats(); if (!$('dlgMarket').hidden) fillMarket(); if (!$('dlgHall').hidden) $('hallNet') && fillHall(); if (sel && !$('info').hidden) showInfo(sel.x, sel.y);
 }
 function toast(t, sub) { const el = $('toast'); el.innerHTML = ''; el.append(document.createTextNode(t)); if (sub) { const s = document.createElement('small'); s.textContent = sub; el.append(s); } el.hidden = false; toastT = now + 4; }
 function changed(dozed) {
-  analyze(S); recache(); gDirty = true; hint = null;
+  analyze(S); recache(); gDirty = true; hint = null; landQ.clear();
   if (dozed) agents = agents.filter(a => a.type === 'ship' || a.path.every((p, k) => k < a.i || S.road[p]));
   updateHud(); saveAt = now + 1.5;
 }
@@ -1254,8 +1402,8 @@ function updateHud() {
   const d = S.d, g = S.growth || 0, eg = $('vGrow'), en = $('vNet');
   $('vPop').textContent = fmt(d.pop); eg.textContent = (g > 0 ? '+' : g < 0 ? '−' : '') + Math.abs(g) + ' /tháng'; eg.className = g > 0 ? 'up' : g < 0 ? 'dn' : '';
   $('vMoney').textContent = fmt(Math.floor(S.money)); $('vStone').textContent = fmt(Math.floor(S.stock.stone)); $('vWood').textContent = fmt(Math.floor(S.stock.wood)); $('resChip').classList.toggle('low', S.stock.stone < 5);
-  { const lb = $('tb_land'); if (lb) { lb.dataset.cost = landCost(S); lb.querySelector('em').textContent = fmt(landCost(S)) + ' xu'; } }
-  const net = S.fins.length ? S.fins.reduce((a, f) => a + f.tax + f.shop + f.exp + (f.tour || 0) - f.imp - f.up - (f.theft || 0), 0) * 4 / S.fins.length : 0;
+  landQ.clear();
+  const net = S.fins.length ? S.fins.reduce((a, f) => a + f.tax + f.shop + f.exp + (f.tour || 0) + (f.eco || 0) - f.imp - f.up - (f.theft || 0) - (f.welf || 0), 0) * 4 / S.fins.length : 0;
   en.textContent = (net >= 0 ? '+' : '−') + fmt(Math.abs(net)) + ' /tháng'; en.className = net > 0.5 ? 'up' : net < -0.5 ? 'dn' : '';
   $('vHappy').textContent = Math.round(S.happy); const k = clamp((S.happy - 50) / 9, -4, 4.5); $('mouth').setAttribute('d', 'M8 ' + (15.5 - k * 0.35) + ' Q12 ' + (15.5 + k) + ' 16 ' + (15.5 - k * 0.35));
   $('cTitle').textContent = TITLES[titleIdx(d.pop)][1]; $('cName').textContent = S.name;
@@ -1265,7 +1413,7 @@ function updateHud() {
   if (S.dem) for (const k in S.dem) { const el = $('dm_' + k); if (el) [...el.children].forEach((q, n) => q.classList.toggle('f', n < S.dem[k])); }
   const a = advisor(S, Math.floor(now / 10)); tipTool = a.tool || null; tipAct = a.act || null; tipAt = a.at != null ? a.at : -1;
   const tc = tipTool && TOOLNAME[tipTool] ? TOOLNAME[tipTool][2] : 0;
-  if (now > toolTipUntil) setTip(a.t, a.m + (tc > S.money ? ' Để dành thêm ' + fmt(tc - S.money) + ' xu nữa nhé.' : tipAt >= 0 ? ' Bấm vào đây để xem chỗ đó.' : tipAct === 'market' ? ' Bấm vào đây để mở Chợ.' : ''));
+  if (now > toolTipUntil) setTip(a.t, a.m + (tc > S.money ? ' Để dành thêm ' + fmt(tc - S.money) + ' xu nữa nhé.' : tipAt >= 0 ? ' Bấm vào đây để xem chỗ đó.' : tipAct === 'market' ? ' Bấm vào đây để mở Chợ.' : tipAct === 'hall' ? ' Bấm vào đây để mở Tòa thị chính.' : ''));
   for (const b of document.querySelectorAll('.tb')) b.classList.toggle('nudge', (b.id === 'tb_' + tipTool && tool !== tipTool) || (tipAct === 'market' && b.id === 'tb_market'));
   { const tg = tipAct === 'market' ? groupOf('market') : tipTool ? groupOf(tipTool) : -1; [...$('tabs').children].forEach((b, k) => b.classList.toggle('nudge', k === tg && k !== tab && tool !== tipTool)); }
 }
@@ -1276,7 +1424,7 @@ function showInfo(x, y, fresh) {
   const i = ix(x, y), b = S.b[i], d = S.d; let h = '<button class="x" aria-label="Đóng">✕</button>';
   const li = a => '<ul>' + a.map(q => '<li class="' + (q.ok ? 'ok' : '') + '">' + q.t + '</li>').join('') + '</ul>';
   if (!S.own[plotOf(x, y)] && !S.road[i]) {
-    const t = S.terr[i]; h += '<h3>Đất chưa mua</h3><p>' + (S.ore[i] ? (S.ore[i] === 1 ? 'Có mạch vàng ở đây! ' : 'Có mạch đá quý ở đây! ') : 'Chỗ này là ' + TERR_NAME[t].toLowerCase() + '. ') + (canBuy(S, plotOf(x, y)) ? 'Mảnh này mua được với giá ' + fmt(landCost(S)) + ' xu: vào Đất đai, chọn Mua đất.' : 'Phải mua các mảnh nằm sát đất của em trước.') + '</p>';
+    const t = S.terr[i]; h += '<h3>Đất chưa mua</h3><p>' + (S.ore[i] ? (S.ore[i] === 1 ? 'Có mạch vàng ở đây! ' : 'Có mạch đá quý ở đây! ') : 'Chỗ này là ' + TERR_NAME[t].toLowerCase() + '. ') + (S.pend && S.pend.p === plotOf(x, y) ? 'Mảnh này đang làm thủ tục, còn ' + S.pend.t + ' tuần nữa là của em.' : canBuy(S, plotOf(x, y)) ? 'Giá mảnh này là ' + fmt(lq(plotOf(x, y)).total) + ' xu. Vào Đất đai, chọn Mua đất rồi bấm vào đây để xem điều kiện.' : 'Phải mua các mảnh nằm sát đất của em trước.') + '</p>';
   } else if (b) {
     const noRoad = b.c < 0 && b.k !== 'park' && b.k !== 'sub' && b.k !== 'site';
     if (MAXL[b.k]) {
@@ -1305,6 +1453,7 @@ function showInfo(x, y, fresh) {
       else h += '<p>' + TOOLTIP[b.k] + '</p>';
       if (jobsOf(b)) h += '<small>' + jobsOf(b) + ' chỗ làm.</small>';
     }
+    if (b.jam) h += '<p><b>Đường trước cửa đang kẹt</b> nên chỗ này chỉ làm được 6 phần 10 sức mình.</p>';
     if (noRoad) h += '<p><b>Xa đường quá</b> nên chưa hoạt động. Vẽ đường tới cách đây không quá 2 ô.</p>';
   } else if (S.road[i]) {
     const ld = d.load[i], edge = x === 0 || y === 0 || x === W - 1 || y === H - 1;
@@ -1433,6 +1582,7 @@ function frame(t) {
   const PS = PLOT * TS;
   for (let p = 0; p < NP; p++) {
     if (S.own[p]) continue; const px = (p % PW) * PS, py = (p / PW | 0) * PS; if (px > vx1 || py > vy1 || px + PS < cam.x || py + PS < cam.y) continue;
+    const pend = S.pend && S.pend.p === p; if (pend) { c.fillStyle = 'rgba(255,255,255,.22)'; c.fillRect(px, py, PS, PS); c.save(); c.beginPath(); c.rect(px, py, PS, PS); c.clip(); c.strokeStyle = 'rgba(255,197,49,.55)'; c.lineWidth = 7; c.beginPath(); for (let k = -PS; k < PS; k += 46) { c.moveTo(px + k, py + PS); c.lineTo(px + k + PS, py); } c.stroke(); c.restore(); continue; }
     const can = started && canBuy(S, p); c.fillStyle = tool === 'land' && can ? 'rgba(255,197,49,' + (0.2 + 0.1 * Math.sin(now * 3)) + ')' : 'rgba(18,44,70,.45)'; c.fillRect(px, py, PS, PS); if (tool === 'land' && can) { c.strokeStyle = '#ffc531'; c.lineWidth = 5; c.strokeRect(px + 5, py + 5, PS - 10, PS - 10); }
   }
   c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 2.5; c.setLineDash([10, 7]); c.beginPath();
@@ -1444,6 +1594,8 @@ function frame(t) {
     if (hint) { const pu = 0.5 + 0.5 * Math.sin(now * 4); for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const hv = hint[ix(x, y)]; if (!hv) continue; c.fillStyle = hv === 2 ? 'rgba(255,214,64,' + (0.35 + pu * 0.3) + ')' : 'rgba(255,255,255,' + (0.25 + pu * 0.25) + ')'; c.fillRect(x * TS + 2, y * TS + 2, TS - 4, TS - 4); } }
     if (tool === 'sub' || PR[tool]) { c.fillStyle = 'rgba(255,210,63,.2)'; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (d.pnet[ix(x, y)] >= 0) c.fillRect(x * TS, y * TS, TS, TS); }
   }
+  /* đường đang kẹt: ánh đỏ nhấp nháy */
+  if (!overlay && started) { c.fillStyle = 'rgba(229,72,77,' + (0.2 + 0.14 * Math.sin(now * 5)) + ')'; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const i = ix(x, y); if (S.road[i] && d.load[i] > 1.2) c.fillRect(x * TS + 3, y * TS + 3, TS - 6, TS - 6); } }
   /* cửa ngõ */
   for (const g of cache.gates) { const x = g % W, y = g / W | 0, px = x * TS + 20, py = y * TS + 20, ox = x === 0 ? -1 : x === W - 1 ? 1 : 0, oy = ox ? 0 : (y === 0 ? -1 : 1), bx = px + ox * 34, by = py + oy * 34; RR(c, bx - 26, by - 11, 52, 22, 8, '#14304a'); c.fillStyle = '#ffc531'; c.font = '800 11px Grandstander,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Cửa ngõ', bx, by + 1); c.textBaseline = 'alphabetic'; }
   /* bóng đổ của nhà */
@@ -1482,7 +1634,11 @@ function frame(t) {
   if (pingAt >= 0) { const pt = now - pingT; if (pt > 3) pingAt = -1; else { const px = (pingAt % W + 0.5) * TS, py = ((pingAt / W | 0) + 0.5) * TS; c.lineWidth = 4; for (let k = 0; k < 2; k++) { const r = ((pt * 1.2 + k * 0.5) % 1); c.globalAlpha = 1 - r; c.strokeStyle = '#ffc531'; c.beginPath(); c.arc(px, py, 14 + r * 60, 0, 7); c.stroke(); } c.globalAlpha = 1; } }
   if (sel && !$('info').hidden) { c.strokeStyle = '#fff'; c.lineWidth = 3; c.setLineDash([6, 4]); c.lineDashOffset = -now * 14; c.strokeRect(sel.x * TS + 1.5, sel.y * TS + 1.5, TS - 3, TS - 3); c.setLineDash([]); c.lineDashOffset = 0; }
   /* bảng giá các mảnh đất mua được */
-  if (tool === 'land' && started) { const cost = landCost(S), fs = clamp(15 / z, 13, 46); for (let p = 0; p < NP; p++) { if (!canBuy(S, p)) continue; const cx = (p % PW + 0.5) * PS, cy = ((p / PW | 0) + 0.5) * PS; if (cx < cam.x - PS || cx > vx1 + PS || cy < cam.y - PS || cy > vy1 + PS) continue; const txt = 'Mua · ' + fmt(cost) + ' xu'; c.font = '800 ' + fs + 'px Grandstander,sans-serif'; const tw = c.measureText(txt).width + fs * 1.4; RR(c, cx - tw / 2, cy - fs, tw, fs * 2, fs * 0.7, '#14304a'); c.fillStyle = S.money >= cost ? '#ffc531' : '#ff9d8f'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, cx, cy + 1); c.textBaseline = 'alphabetic'; } }
+  if (started && (tool === 'land' || S.pend)) { const fs = clamp(15 / z, 13, 46); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 ' + fs + 'px Grandstander,sans-serif';
+    for (let p = 0; p < NP; p++) { const pend = S.pend && S.pend.p === p; if (!pend && (tool !== 'land' || !canBuy(S, p))) continue; const cx = (p % PW + 0.5) * PS, cy = ((p / PW | 0) + 0.5) * PS; if (cx < cam.x - PS || cx > vx1 + PS || cy < cam.y - PS || cy > vy1 + PS) continue;
+      const q = pend ? null : lq(p), txt = pend ? 'Đang làm thủ tục · còn ' + S.pend.t + ' tuần' : fmt(q.total) + ' xu', tw = c.measureText(txt).width + fs * 1.4; RR(c, cx - tw / 2, cy - fs, tw, fs * 2, fs * 0.7, '#14304a'); c.fillStyle = pend || (q.ok && S.money >= q.total) ? '#ffc531' : '#b9c6d2'; c.fillText(txt, cx, cy + 1);
+      if (!pend && !(q.ok && S.money >= q.total)) { c.font = '700 ' + fs * 0.62 + 'px Grandstander,sans-serif'; const t2 = q.ok ? 'chưa đủ xu' : 'chưa đủ điều kiện', w2 = c.measureText(t2).width + fs; RR(c, cx - w2 / 2, cy + fs * 1.15, w2, fs * 1.2, fs * 0.5, '#d9412f'); c.fillStyle = '#fff'; c.fillText(t2, cx, cy + fs * 1.78); c.font = '800 ' + fs + 'px Grandstander,sans-serif'; } }
+    c.textBaseline = 'alphabetic'; }
   /* xem trước khi đang kéo */
   if (drag && drag.mode === 'tool') {
     const tiles = tool === 'doze' || tool === 'tree' ? [[drag.cur.x, drag.cur.y]] : tilesFor(drag); let cost = 0, why = '', okN = 0, farN = 0, st = 0, wd = 0, fl = 0;
@@ -1509,7 +1665,8 @@ function sayIcon(c, k, x, y) {
     case 'park': Rc(c, x - 1, y + 1, 2, 5, '#7a5a3a'); Ci(c, x, y - 1.5, 5, '#3d9a4b'); Ci(c, x - 1.5, y - 3, 2.8, '#62bb62'); break;
     case 'truant': RR(c, x - 6, y - 5, 12, 10, 1.5, '#9aa3ab'); Rc(c, x - 0.6, y - 5, 1.2, 10, '#fff'); c.strokeStyle = '#d9412f'; c.lineWidth = 2.2; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - 6, y - 6); c.lineTo(x + 6, y + 6); c.moveTo(x + 6, y - 6); c.lineTo(x - 6, y + 6); c.stroke(); break;
     case 'crime': RR(c, x - 7, y - 3.5, 14, 6.5, 3, '#14304a'); Ci(c, x - 3, y - 0.4, 1.7, '#fff'); Ci(c, x + 3, y - 0.4, 1.7, '#fff'); Rc(c, x - 4.5, y + 5, 9, 1.6, '#14304a'); break;
-    case 'pricey': Ci(c, x - 1.5, y + 1, 5.2, '#c98a12'); Ci(c, x - 1.5, y + 1, 3.8, '#ffd23f'); P(c, [x + 5, y - 6.5, x + 8, y - 2.5, x + 6, y - 2.5, x + 6, y + 2, x + 4, y + 2, x + 4, y - 2.5, x + 2, y - 2.5], '#d9412f'); break;
+    case 'poor': Ci(c, x, y, 5.6, '#c9d1d8'); Ci(c, x, y, 4.1, '#eef2f5'); c.strokeStyle = '#d9412f'; c.lineWidth = 2.2; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - 5.5, y + 5.5); c.lineTo(x + 5.5, y - 5.5); c.stroke(); break;
+    case 'taxhigh': case 'pricey': Ci(c, x - 1.5, y + 1, 5.2, '#c98a12'); Ci(c, x - 1.5, y + 1, 3.8, '#ffd23f'); P(c, [x + 5, y - 6.5, x + 8, y - 2.5, x + 6, y - 2.5, x + 6, y + 2, x + 4, y + 2, x + 4, y - 2.5, x + 2, y - 2.5], '#d9412f'); break;
     case 'bored': Ci(c, x, y, 6.2, '#ffd95e'); Ci(c, x - 2.3, y - 1.2, 1, '#14304a'); Ci(c, x + 2.3, y - 1.2, 1, '#14304a'); Rc(c, x - 2.6, y + 2.4, 5.2, 1.2, '#14304a'); break;
     case 'fun': c.strokeStyle = '#3b82c4'; c.lineWidth = 1.4; c.beginPath(); c.arc(x, y - 0.5, 5.6, 0, 7); c.stroke(); for (let q = 0; q < 6; q++) Ci(c, x + Math.cos(q * 1.047) * 5.6, y - 0.5 + Math.sin(q * 1.047) * 5.6, 1.5, ['#e5484d', '#ffd23f', '#2f9e5b', '#8b5cf6', '#ff8a3c', '#35b5b0'][q]); break;
     default: Ci(c, x - 2.8, y - 1.5, 3.4, '#e5484d'); Ci(c, x + 2.8, y - 1.5, 3.4, '#e5484d'); P(c, [x - 6, y - 0.3, x + 6, y - 0.3, x, y + 6.5], '#e5484d');
@@ -1541,12 +1698,13 @@ function fillStats() {
   for (const b of S.list) if (b.k === 'R' && b.l) { homes++; lv[b.l]++; const i = ix(b.x, b.y); if (b.pw) cov.pw += b.p; if (d.cov.school[i]) cov.school += b.p; if (d.cov.clinic[i]) cov.clinic += b.p; if (d.cov.park[i]) cov.park += b.p; if (d.cov.bus[i]) cov.bus += b.p; if (d.poll[i] < 3) cov.clean += b.p; if (d.cov.fun[i] || d.cov.stadium[i]) cov.fun += b.p; if (!(b.cr >= 2)) cov.safe += b.p; }
   const kv = a => a.map(q => '<span>' + q[0] + '</span><b>' + q[1] + '</b>').join('');
   $('stPop').innerHTML = kv([['Dân số', fmt(d.pop) + ' người'], ['Tốc độ lớn', (S.growth > 0 ? '+' : '') + (S.growth || 0) + ' người mỗi tháng'], ['Mật độ', homes ? (d.pop / homes).toFixed(1) + ' người mỗi lô nhà' : 'chưa có nhà'],
-    ['Nhà nhỏ · nhà tầng · chung cư · cao ốc', lv.slice(1).join(' · ')], ['Người đi làm / chỗ làm', fmt(d.workers) + ' / ' + fmt(d.jobs)], ['Muốn chuyển đến', S.rd > 0 ? 'khoảng ' + fmt(S.rd) + ' người' : 'chưa ai, vì thiếu việc'], ['Điện đang dùng / làm ra', fmt(d.pwUsed) + ' / ' + fmt(d.pwSup)], ['Mốc tiếp theo', (() => { const nx = TITLES[titleIdx(d.pop) + 1]; return nx ? nx[1] + ' (còn ' + fmt(nx[0] - d.pop) + ' người)' : 'đã lớn nhất'; })()]]);
+    ['Nhà nhỏ · nhà tầng · chung cư · cao ốc', lv.slice(1).join(' · ')], ['Người đi làm / chỗ làm', fmt(d.workers) + ' / ' + fmt(d.jobs)], ['Muốn chuyển đến', S.rd > 0 ? 'khoảng ' + fmt(S.rd) + ' người' : 'chưa ai, vì thiếu việc'], ['Trẻ em · người đi làm · người già', fmt(d.kidsN) + ' · ' + fmt(d.workers) + ' · ' + fmt(d.elderN)], ['Người chưa có việc', fmt(d.unempN)], ['Điện đang dùng / làm ra', fmt(d.pwUsed) + ' / ' + fmt(d.pwSup)], ['Mốc tiếp theo', (() => { const nx = TITLES[titleIdx(d.pop) + 1]; return nx ? nx[1] + ' (còn ' + fmt(nx[0] - d.pop) + ' người)' : 'đã lớn nhất'; })()]]);
   const bar = (n, v, col) => { const p = d.pop ? Math.round(v / d.pop * 100) : 0; return '<div><span>' + n + '</span><i style="--w:' + p + '%;--c:' + col + '"></i><b>' + p + '%</b></div>'; };
   $('stBars').innerHTML = bar('Có điện', cov.pw, '#f2b632') + bar('Gần trường', cov.school, '#3b82c4') + bar('Gần trạm y tế', cov.clinic, '#ec6fa8') + bar('Gần công viên', cov.park, '#2f9e5b') + bar('Gần xe buýt', cov.bus, '#35b5b0') + bar('Không khí sạch', cov.clean, '#8fd0ee') + bar('Có chỗ vui chơi', cov.fun, '#f06bb5') + bar('Khu yên ổn', cov.safe, '#3b4a6b');
   const st = S.stock; $('stStock').innerHTML = kv([['Lương thực (ruộng, bến cá)', fmt(st.food)], ['Gỗ (trại gỗ)', fmt(st.wood)], ['Đá (mỏ đá)', fmt(st.stone)], ['Hàng hóa (xưởng)', fmt(st.goods)], ['Vàng', fmt(Math.floor(st.gold))], ['Đá quý', fmt(Math.floor(st.gem))], ['Đất đá để lấp biển', fmt(st.fill)]]);
-  const f = { tax: 0, shop: 0, exp: 0, imp: 0, up: 0, tour: 0, theft: 0 }, n = Math.max(1, S.fins.length); for (const q of S.fins) for (const k in f) f[k] += (q[k] || 0) * 4 / n;
-  $('stFin').innerHTML = kv([['Thuế của dân', '+' + fmt(f.tax)], ['Cửa hàng bán cho dân', '+' + fmt(f.shop)], ['Bán hàng ra ngoài' + (d.ports ? ' (có cảng)' : ''), '+' + fmt(f.exp)], ['Khách du lịch', '+' + fmt(f.tour)], ['Mua từ ngoài vào', '−' + fmt(f.imp)], ['Tiền nuôi đường và công trình', '−' + fmt(f.up)], ['Bị mất trộm', '−' + fmt(f.theft)], ['Còn lại mỗi tháng', fmt(f.tax + f.shop + f.exp + f.tour - f.imp - f.up - f.theft) + ' xu']]);
+  const f = { tax: 0, shop: 0, exp: 0, imp: 0, up: 0, tour: 0, theft: 0, eco: 0, welf: 0 }, n = Math.max(1, S.fins.length); for (const q of S.fins) for (const k in f) f[k] += (q[k] || 0) * 4 / n;
+  $('stFin').innerHTML = kv([['Thuế của dân', '+' + fmt(f.tax)], ['Thuế kinh doanh từ cửa hàng', '+' + fmt(f.shop)], ['Bán hàng ra ngoài' + (d.ports ? ' (có cảng)' : ''), '+' + fmt(f.exp)], ['Khách du lịch', '+' + fmt(f.tour)], ['Phí khói bụi', '+' + fmt(f.eco)], ['Trợ cấp an sinh', '−' + fmt(f.welf)], ['Mua từ ngoài vào', '−' + fmt(f.imp)], ['Tiền nuôi đường, công trình và thuế đất', '−' + fmt(f.up)], ['Bị mất trộm', '−' + fmt(f.theft)], ['Còn lại mỗi tháng', fmt(f.tax + f.shop + f.exp + f.tour + f.eco - f.imp - f.up - f.theft - f.welf) + ' xu']]);
+  fillFriction();
 }
 
 /* ----- bắt đầu, bản đồ mới ----- */
@@ -1581,11 +1739,13 @@ $('btnNew').onclick = () => { $('dlgHelp').hidden = true; $('rsName').textConten
 $('btnResetNo').onclick = () => { $('dlgReset').hidden = true; };
 $('btnResetYes').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) { } started = false; agents = []; floats = []; bubbles = []; tipAt = -1; undoSnap = null; $('btnUndo').hidden = true; $('dlgReset').hidden = true; closeInfo(); setOverlay(''); openStart(); snd(330, 0.15); };
 $('resChip').onclick = () => { openMarket(); snd(660, 0.05); };
+$('btnHall').onclick = $('moneyChip').onclick = () => { openHall(); snd(660, 0.05); };
 dragScroll($('tabs')); dragScroll($('tools'));
 $('btnSound').onclick = () => { soundOn = !soundOn; $('btnSound').textContent = 'Âm thanh: ' + (soundOn ? 'bật' : 'tắt'); snd(660, 0.08); };
 $('tip').onclick = () => {
   if (tipAt >= 0) { camTo = { x: (tipAt % W + 0.5) * TS - vw / 2 / cam.z, y: ((tipAt / W | 0) + 0.5) * TS - vh * 0.42 / cam.z }; pingAt = tipAt; pingT = now; }
   if (tipAct === 'market') { openMarket(); snd(660, 0.05); return; }
+  if (tipAct === 'hall') { openHall(); snd(660, 0.05); return; }
   if (tipTool) { setTool(tipTool); snd(660, 0.05); }
 };
 $('btnUndo').onclick = () => {
