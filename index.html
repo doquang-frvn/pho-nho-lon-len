@@ -87,6 +87,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .tb em{font:800 11px/1 var(--disp);font-style:normal;color:var(--mute)}
 .tb.on{background:var(--sun);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
 .tb.on em{color:var(--ink)}
+.tb.on::after{content:'';position:absolute;left:8px;right:8px;bottom:1px;height:4px;border-radius:2px;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--tl,1))}
+#tb_view.on::after,#tb_land.on::after{display:none}
 .tb.poor em{color:var(--bad)}
 .tb.nudge{animation:nudge 1s ease-in-out infinite}
 .dm{position:absolute;top:4px;right:4px;display:flex;flex-direction:column-reverse;gap:2px}
@@ -216,10 +218,10 @@ label.f{display:block;font:700 13px var(--body);margin:12px 0 4px}
       <li><span><b>Có việc thì người mới đến.</b> Không có xưởng thì dân thiếu việc, cửa hàng phải chở hàng từ xa về nên đắt.</span></li>
       <li><span><b>Điện phải có dây dẫn.</b> Nhà máy chỉ cấp điện cho các nhà quanh nó. Muốn điện đi xa, đặt trạm điện nối tiếp nhau.</span></li>
       <li><span><b>Trường, trạm, công an, vui chơi.</b> Thiếu trường thì trẻ lêu lổng, sinh trộm vặt. Thiếu chỗ vui chơi thì dân buồn chán. Dân càng hạnh phúc, người đến càng đông.</span></li>
-      <li><span><b>Khai thác và buôn bán.</b> Ruộng, trại gỗ, mỏ đá, bến cá, mỏ vàng, mỏ đá quý. Thiếu đá, gỗ thì ra Chợ mua; có vàng, đá quý thì mang ra Chợ bán.</span></li>
+      <li><span><b>Khai thác và buôn bán.</b> Ruộng, trại gỗ, mỏ đá, bến cá, mỏ vàng, mỏ đá quý. Thiếu đá, gỗ thì ra Chợ mua; có vàng, đá quý thì mang ra Chợ bán. Mỗi vùng có một đặc sản riêng: nơi nhiều rừng, nơi nhiều vàng, nơi nhiều lúa; thứ mình thiếu thì phải mua. Bản đồ nào cũng có sông để mở cảng; thành phố lớn thì xây sân bay đón khách phương xa.</span></li>
       <li><span><b>Em là thị trưởng.</b> Ở Tòa thị chính em chọn mức thuế, phí khói bụi và trợ cấp cho người già, người mất việc. Thuế cao thì nhiều xu nhưng dân và xưởng bỏ đi; không trợ cấp thì cửa hàng ế, trộm vặt tăng. Cái gì cũng tốn tiền nuôi: đường, điện, thầy cô, bác sĩ, công an, bộ máy, trợ cấp. Chi nhiều hơn thu thì phải vay ngân hàng, vay thì phải trả lãi; nợ chạm trần là vỡ nợ, trường trạm đóng cửa. Sổ thành phố có bảng ma sát kinh tế cho biết thành phố đang mất của vì đâu: tắc đường, ốm đau, thiếu thợ, mất điện.</span></li>
       <li><span><b>Mở rộng bản đồ.</b> Đất không tự nhiên mà có: phải dùng hết đất cũ, đủ dân, dân hạnh phúc, đền bù cho người đang ở đó, chờ làm thủ tục và đóng thuế đất. Muốn lấp biển thì phải phá núi lấy đất đá, tốn xu và tốn thợ.</span></li>
-      <li><span><b>Nghe dân và chú kỹ sư.</b> Bong bóng trên nóc nhà là lời dân nói. Bấm vào lời gợi ý, bản đồ lướt tới chỗ cần sửa. Lỡ tay thì bấm Hoàn tác.</span></li>
+      <li><span><b>Nghe dân và chú kỹ sư.</b> Bong bóng trên nóc nhà là lời dân nói. Bấm vào lời gợi ý, bản đồ lướt tới chỗ cần sửa. Lỡ tay thì bấm Hoàn tác. Chọn một công cụ mà để yên vài giây, nó tự trở về nút Xem để em khỏi chạm nhầm.</span></li>
     </ol>
     <h2>Điều khiển</h2>
     <p>Một ngón: vẽ hoặc đặt công trình đang chọn. Hai ngón: kéo và phóng to bản đồ. Chọn <b>Xem</b> rồi bấm vào nhà để biết nó cần gì. Trên máy tính: lăn chuột để phóng, giữ chuột phải để kéo.</p>
@@ -309,11 +311,13 @@ const DEF = {
   resort: { n: 'Khu nghỉ dưỡng', cost: 800, jobs: 10, up: 4, use: 3 }, site: { n: 'Công trường', cost: 0, jobs: 6 },
   port: { n: 'Cảng', cost: 500, jobs: 8, up: 6 }, stadium: { n: 'Sân vận động', cost: 2000, jobs: 12, up: 8, r: 8 }
 };
+DEF.airport = { n: 'Sân bay', cost: 3000, jobs: 30, up: 14, use: 25 };
 const UPK = { farm: 0.5, lumber: 1, quarry: 1.5, fish: 1, coal: 8, wind: 1.5, hydro: 5, sub: 0.3, school: 2, clinic: 2, police: 2, park: 0.3, bus: 1, fun: 2, stadium: 5, port: 8, resort: 5, gold: 3, gem: 3 }; for (const k in UPK) DEF[k].up = UPK[k];
 /* dịch vụ công tốn tiền theo số dân được phục vụ (lương thầy cô, bác sĩ, công an...) */
 const SVAR = { school: 0.012, clinic: 0.01, police: 0.008, bus: 0.006, fun: 0.006, stadium: 0.004 }, SERVICES = SVAR;
 const WELF_U = 0.3, WELF_E = 0.12, RATE = 0.004;
 const debtCeil = S => Math.max(600, Math.round((S.incE || 0) * 40 / 50) * 50);
+const gemMult = S => S.d.airports ? 1.4 : S.d.ports ? 1.2 : 1;
 function borrow(S, amt) { if (S.bust || (S.debt || 0) + amt > debtCeil(S)) return false; S.money += amt; S.debt = (S.debt || 0) + amt; return true; }
 function bailout(S) { if (!(S.bust > 0) || S.tick - (S.bailT == null ? -999 : S.bailT) < 240) return false; S.debt = Math.round((S.debt || 0) * 0.5); S.bailT = S.tick; return true; }
 function repay(S, amt) { const a = Math.min(amt, Math.floor(S.money), Math.ceil(S.debt || 0)); if (a <= 0) return 0; S.money -= a; S.debt = Math.max(0, S.debt - a); return a; }
@@ -388,18 +392,26 @@ function markNav(terr, nav) {
 }
 
 /* ----- Sinh bản đồ ngẫu nhiên từ một con số (seed) ----- */
-function genMap(seed) {
+/* Mỗi vùng một đặc sản. Bản đồ kiểu 2: luôn có sông thông ra ngoài, xóm nằm gần sông. Bản lưu cũ vẫn mở bằng kiểu 1. */
+const SPECS = ['forest', 'gold', 'gem', 'stone', 'rice', 'sea'], SPECB = { forest: 'lumber', stone: 'quarry', rice: 'farm', sea: 'fish' };
+const SPEC_TH = { forest: [0.7, 0.62, 0.45, 0.48], stone: [0.63, 0.57, 0.58, 0.62], gold: [0.655, 0.6, 0.6, 0.64], gem: [0.655, 0.6, 0.6, 0.64], rice: [0.72, 0.66, 0.6, 0.64] };
+const SPEC_VEIN = { forest: 4, gold: 14, gem: 9, stone: 4, rice: 3, sea: 4 };
+function genMap(seed, ver) {
+  ver = ver || 1;
   const R = rng32(seed >>> 0), f1 = fbm(R), f2 = fbm(R);
   const e = new Float32Array(N), terr = new Uint8Array(N), river = new Uint8Array(N), fert = new Uint8Array(N), nav = new Uint8Array(N);
-  const coast = Math.floor(R() * 5), wl = 0.31 + R() * 0.04;
+  let coast = Math.floor(R() * 5); const wl = 0.31 + R() * 0.04;
+  const spec = ver >= 2 ? SPECS[Math.floor(R() * SPECS.length)] : '';
+  if (spec === 'sea' && !coast) coast = 1 + Math.floor(R() * 4);
+  const seaW = spec === 'sea' ? 9 : 5, TH = SPEC_TH[spec] || [0.68, 0.61, 0.56, 0.6], fr = spec === 'rice' ? 4 : 2;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     let v = f1(x, y);
-    if (coast) { const d = coast === 1 ? x : coast === 2 ? W - 1 - x : coast === 3 ? y : H - 1 - y; v -= clamp(1 - d / (5 + f2(x, y) * 8), 0, 1) * 0.5; }
+    if (coast) { const d = coast === 1 ? x : coast === 2 ? W - 1 - x : coast === 3 ? y : H - 1 - y; v -= clamp(1 - d / (seaW + f2(x, y) * 8), 0, 1) * 0.5; }
     e[ix(x, y)] = v; terr[ix(x, y)] = v < wl ? WATER : GRASS;
   }
   markNav(terr, nav);
   let hasRiver = false;
-  if (R() < 0.8) {
+  if (ver >= 2 || R() < 0.8) {
     const opp = [0, 2, 1, 4, 3], side = coast ? opp[coast] : 1 + Math.floor(R() * 4), far = opp[side];
     const f = 0.2 + R() * 0.6, sx = side === 1 ? 0 : side === 2 ? W - 1 : Math.floor(f * W), sy = side === 3 ? 0 : side === 4 ? H - 1 : Math.floor(f * H), src = ix(sx, sy);
     const jit = new Float32Array(N); for (let i = 0; i < N; i++) jit[i] = R();
@@ -409,17 +421,18 @@ function genMap(seed) {
     });
     if (path && path.length >= 16) { for (const p of path) if (terr[p] !== WATER) { terr[p] = WATER; river[p] = 1; } hasRiver = true; markNav(terr, nav); }
   }
+  if (ver >= 2 && !hasRiver) return null;
   const cnt = [0, 0, 0, 0, 0, 0]; let nfert = 0, lake = 0;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = ix(x, y); if (terr[i] === WATER) { if (!nav[i]) lake++; continue; }
     const v = e[i], m = f2(x, y);
-    terr[i] = v > 0.68 ? ROCK : v > 0.61 ? HILL : GRASS;
-    if ((terr[i] === GRASS && m > 0.56) || (terr[i] === HILL && m > 0.6)) terr[i] = FOREST;
+    terr[i] = v > TH[0] ? ROCK : v > TH[1] ? HILL : GRASS;
+    if ((terr[i] === GRASS && m > TH[2]) || (terr[i] === HILL && m > TH[3])) terr[i] = FOREST;
   }
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = ix(x, y); if (terr[i] !== GRASS) continue;
     let sea = false, fresh = false;
-    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+    for (let dy = -fr; dy <= fr; dy++) for (let dx = -fr; dx <= fr; dx++) {
       const nx = x + dx, ny = y + dy; if (!inb(nx, ny)) continue; const j = ix(nx, ny); if (terr[j] !== WATER) continue;
       if (river[j] || !nav[j]) fresh = true; else if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) sea = true;
     }
@@ -427,14 +440,17 @@ function genMap(seed) {
   }
   for (let i = 0; i < N; i++) cnt[terr[i]]++;
   if ((N - cnt[WATER] - cnt[ROCK]) / N < 0.5) return null;
+  let dr = null;
+  if (ver >= 2) { dr = new Int16Array(N).fill(-1); const q = []; for (let i = 0; i < N; i++) if (river[i]) { dr[i] = 0; q.push(i); } for (let h = 0; h < q.length; h++) { const i = q[h], x = i % W, y = i / W | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (inb(nx, ny) && dr[ix(nx, ny)] < 0) { dr[ix(nx, ny)] = dr[i] + 1; q.push(ix(nx, ny)); } } } }
   let start = -1, bs = -1e9;
   for (let y = PLOT + 3; y < H - PLOT - 3; y++) for (let x = PLOT + 3; x < W - PLOT - 3; x++) {
     const i = ix(x, y); if (terr[i] !== GRASS) continue;
     let c = 0; for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const t = terr[ix(x + dx, y + dy)]; if (t === GRASS || t === SAND) c++; }
-    const s = c - 0.25 * Math.hypot(x - W / 2, y - H / 2) + (fert[i] ? 3 : 0);
+    const s = dr ? c - 0.08 * Math.hypot(x - W / 2, y - H / 2) + (fert[i] ? 3 : 0) - 3 * Math.max(0, Math.abs(Math.min(dr[i], 40) - 7) - 3) : c - 0.25 * Math.hypot(x - W / 2, y - H / 2) + (fert[i] ? 3 : 0);
     if (c >= 50 && s > bs) { bs = s; start = i; }
   }
   if (start < 0) return null;
+  if (ver >= 2) { /* đất ban đầu (3×3 mảnh quanh xóm) phải chạm được đường thủy */ const px = (start % W) / PLOT | 0, py = (start / W | 0) / PLOT | 0; let okNav = false; for (let i = 0; i < N && !okNav; i++) if (nav[i] === 1 && Math.abs(((i % W) / PLOT | 0) - px) <= 1 && Math.abs(((i / W | 0) / PLOT | 0) - py) <= 1) okNav = true; if (!okNav) return null; }
   const jit2 = new Float32Array(N); for (let i = 0; i < N; i++) jit2[i] = R() * 0.3;
   const gp = dijkstra(start, i => { const t = terr[i]; return t === ROCK ? Infinity : (t === WATER ? 14 : t === FOREST ? 2.5 : t === HILL ? 2 : 1) + jit2[i]; },
     i => { const x = i % W, y = i / W | 0; return terr[i] !== WATER && (x === 0 || y === 0 || x === W - 1 || y === H - 1); });
@@ -450,11 +466,12 @@ function genMap(seed) {
     if (ok) cand[t === ROCK ? 0 : 1].push(i);
   }
   const pool = cand[0].length >= 14 ? cand[0] : cand[0].concat(cand[1]), veins = []; let ngold = 0, ngem = 0;
-  for (let k = 0; k < 600 && pool.length && veins.length < 12; k++) {
-    const c = pool[R() * pool.length | 0]; if (veins.some(v => Math.hypot(v % W - c % W, (v / W | 0) - (c / W | 0)) < 7)) continue;
-    veins.push(c); if (veins.length % 3 === 0) { ore[c] = 2; ngem++; } else { ore[c] = 1; ngold++; }
+  const vmax = SPEC_VEIN[spec] || 12, vgap = spec === 'gold' ? 5 : 7;
+  for (let k = 0; k < 600 && pool.length && veins.length < vmax; k++) {
+    const c = pool[R() * pool.length | 0]; if (veins.some(v => Math.hypot(v % W - c % W, (v / W | 0) - (c / W | 0)) < vgap)) continue;
+    veins.push(c); const isGem = spec === 'gold' ? veins.length % 7 === 0 : spec === 'gem' ? veins.length % 3 !== 0 : veins.length % 3 === 0; if (isGem) { ore[c] = 2; ngem++; } else { ore[c] = 1; ngold++; }
   }
-  return { terr, river, fert, nav, ore, start, roadPath, info: { coast, river: hasRiver, lake: lake > 5, forest: cnt[FOREST], rock: cnt[ROCK], hill: cnt[HILL], fert: nfert, sea: coast > 0, gold: ngold, gem: ngem } };
+  return { terr, river, fert, nav, ore, start, roadPath, info: { spec, coast, river: hasRiver, lake: lake > 5, forest: cnt[FOREST], rock: cnt[ROCK], hill: cnt[HILL], fert: nfert, sea: coast > 0, gold: ngold, gem: ngem } };
 }
 
 /* ----- Trạng thái thành phố ----- */
@@ -478,10 +495,10 @@ function quality(S, b) {
 }
 function addB(S, k, x, y, l, p) { const b = { k, x, y, l: l || 0, p: p || 0, id: S.nid++, c: -1, rd: -1, pw: 0, h: 50, dark: 0, q: 1 }; b.q = quality(S, b); S.b[ix(x, y)] = b; S.list.push(b); return b; }
 function delB(S, b) { S.b[ix(b.x, b.y)] = null; const i = S.list.indexOf(b); if (i >= 0) S.list.splice(i, 1); }
-function newState(seed, name, bare) {
-  let m; seed = seed >>> 0; while (!(m = genMap(seed))) seed = (seed + 1) >>> 0;
-  const S = Object.assign({ seed, name: name || 'Phố Nhỏ', road: new Uint8Array(N), b: new Array(N).fill(null), list: [], nid: 1, money: 800, stock: { food: 30, wood: 30, stone: 40, goods: 6, gold: 0, gem: 0, fill: 0 }, own: new Uint8Array(NP), bought: 0, oreQ: new Float32Array(N), tick: 0, pop: 0, happy: 60, hist: [], mods: {}, mile: 0, fins: [], flag: {}, growth: 0 }, m);
-  for (let i = 0; i < N; i++) if (S.ore[i]) S.oreQ[i] = S.ore[i] === 1 ? 240 : 100;
+function newState(seed, name, bare, ver) {
+  ver = ver || 2; let m; seed = seed >>> 0; while (!(m = genMap(seed, ver))) seed = (seed + 1) >>> 0;
+  const S = Object.assign({ seed, name: name || 'Phố Nhỏ', road: new Uint8Array(N), b: new Array(N).fill(null), list: [], nid: 1, money: 800, stock: { food: 30, wood: 30, stone: 40, goods: 6, gold: 0, gem: 0, fill: 0 }, own: new Uint8Array(NP), bought: 0, oreQ: new Float32Array(N), tick: 0, pop: 0, happy: 60, hist: [], mods: {}, mile: 0, fins: [], flag: {}, growth: 0, gen: ver }, m);
+  for (let i = 0; i < N; i++) if (S.ore[i]) S.oreQ[i] = S.ore[i] === 1 ? (m.info.spec === 'gold' ? 360 : 240) : (m.info.spec === 'gem' ? 160 : 100);
   { const px = (m.start % W) / PLOT | 0, py = (m.start / W | 0) / PLOT | 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const x = px + dx, y = py + dy; if (x >= 0 && y >= 0 && x < PW && y < PH) S.own[y * PW + x] = 1; } }
   S.folk = new Uint8Array(NP); for (let p = 0; p < NP; p++) { if (S.own[p]) continue; const sc = plotScan(S, p); S.folk[p] = Math.min(5, Math.floor((sc.build - sc.forest * 0.6) / 28) + (sc.fert > 25 ? 1 : 0)); }
   S.pend = null; S.resettle = 0; S.pol = { tp: 1, tb: 1, eco: 0, wf: 1 }; S.debt = 0; S.bust = 0; S.incE = 0;
@@ -531,7 +548,7 @@ function trade(S, mode, item, qty) {
   if (!S.d.anyOut) return { ok: 0, why: 'Chưa có đường thông ra cửa ngõ nên chưa buôn bán được' };
   if (mode === 'buy') { const c = PRICE.buy[item] * qty; if (S.money < c) return { ok: 0, why: 'Chưa đủ xu' }; S.money -= c; S.stock[item] += qty; return { ok: 1, xu: -c, q: qty }; }
   const q = Math.min(qty, Math.floor(S.stock[item])); if (q <= 0) return { ok: 0, why: 'Trong kho không còn' };
-  const xu = q * PRICE.sell[item] * ((item === 'gold' || item === 'gem') && S.d.ports ? 1.2 : 1); S.stock[item] -= q; S.money += xu; return { ok: 1, xu, q };
+  const xu = q * PRICE.sell[item] * ((item === 'gold' || item === 'gem') ? gemMult(S) : 1); S.stock[item] -= q; S.money += xu; return { ok: 1, xu, q };
 }
 const powerOut = b => b.k === 'coal' ? 150 : b.k === 'hydro' ? 100 : b.k === 'wind' ? 20 * b.q : 0;
 
@@ -552,11 +569,16 @@ function canPlace(S, tool, x, y) {
   if (S.road[i]) return { ok: 0, why: 'Đây là đường' };
   if (tool === 'flat') { if (t !== ROCK) return { ok: 0, why: 'Chỉ phá được núi đá' }; if (S.ore[i]) return { ok: 0, why: 'Đây là mạch quặng, đừng phá. Đặt mỏ ở bên cạnh' }; if (!adj4(x, y, j => S.terr[j] !== ROCK && S.terr[j] !== WATER)) return { ok: 0, why: 'Phải phá từ rìa núi vào' }; return { ok: 1, cost: 60 }; }
   if (tool === 'fill') { if (t !== WATER) return { ok: 0, why: 'Chỉ lấp được chỗ có nước' }; if (!adj4(x, y, j => S.terr[j] !== WATER)) return { ok: 0, why: 'Phải lấp từ sát bờ ra' }; return { ok: 1, cost: 40, fill: 1 }; }
-  if (tool === 'tree') { if (t === GRASS || t === HILL || t === SAND) return { ok: 1, cost: 8 }; return { ok: 0, why: t === FOREST ? 'Ở đây có rừng rồi' : 'Không trồng cây ở đây được' }; }
+  if (tool === 'tree') { if (around(S, x, y, 1, j => S.b[j] && S.b[j].k === 'airport').length) return { ok: 0, why: 'Sát sân bay phải để trống cho máy bay lên xuống' }; if (t === GRASS || t === HILL || t === SAND) return { ok: 1, cost: 8 }; return { ok: 0, why: t === FOREST ? 'Ở đây có rừng rồi' : 'Không trồng cây ở đây được' }; }
   if (tool === 'hydro') return S.river[i] ? { ok: 1, cost: DEF.hydro.cost } : { ok: 0, why: 'Thủy điện phải đặt ngay trên sông' };
   if (t === WATER) return { ok: 0, why: 'Không xây trên nước được' };
   if (t === ROCK) return { ok: 0, why: 'Núi đá, không xây được' };
   if (S.ore[i]) return { ok: 0, why: 'Đây là mạch quặng. Đặt mỏ ở ô ngay bên cạnh' };
+  if (tool !== 'airport' && around(S, x, y, 1, j => S.b[j] && S.b[j].k === 'airport').length) return { ok: 0, why: 'Sát sân bay phải để trống cho máy bay lên xuống' };
+  if (tool === 'airport') {
+    if (x < 1 || y < 1 || x > W - 2 || y > H - 2 || around(S, x, y, 1, j => S.b[j] || (S.terr[j] !== GRASS && S.terr[j] !== SAND) || S.ore[j] || !S.own[plotOf(j % W, j / W | 0)]).length) return { ok: 0, why: 'Sân bay cần bãi phẳng trống 3×3 ô: không nhà, rừng, núi, nước' };
+    return { ok: 1, cost: DEF.airport.cost, stone: 40 };
+  }
   if (tool === 'gold' && !around(S, x, y, 1, j => S.ore[j] === 1 && S.oreQ[j] > 0).length) return { ok: 0, why: 'Mỏ vàng phải sát mạch vàng lấp lánh' };
   if (tool === 'gem' && !around(S, x, y, 1, j => S.ore[j] === 2 && S.oreQ[j] > 0).length) return { ok: 0, why: 'Mỏ đá quý phải sát mạch đá quý' };
   if (tool === 'farm' && t !== GRASS) return { ok: 0, why: 'Ruộng cần đồng cỏ bằng phẳng' };
@@ -597,11 +619,12 @@ function analyze(S) {
   const attach = () => { for (const b of S.list) { b.c = -1; b.rd = -1; for (const v of roadsNear(S, b.x, b.y)) { const c = comp[v]; if (b.c < 0 || (comps[c].out && !comps[b.c].out)) { b.c = c; b.rd = v; } } } };
   attach(); let ports = 0;
   for (const b of S.list) if (b.k === 'port' && b.c >= 0) { comps[b.c].out = true; comps[b.c].ports++; ports++; }
-  if (ports) attach();
+  let air0 = 0; for (const b of S.list) if (b.k === 'airport' && b.c >= 0) { comps[b.c].out = true; comps[b.c].air = (comps[b.c].air || 0) + 1; air0++; }
+  if (ports || air0) attach();
   const cov = { school: new Uint8Array(N), clinic: new Uint8Array(N), park: new Uint8Array(N), bus: new Uint8Array(N), stadium: new Uint8Array(N), police: new Uint8Array(N), fun: new Uint8Array(N), shop: new Uint8Array(N) }, dens = new Uint16Array(N);
   const poll = new Float32Array(N), load = new Float32Array(N);
-  let pop = 0, jobs = 0, cjobs = 0, ijobs = 0, anyOut = false, tradeCap = 0, upkeep = 0, upSvc = 0, polluters = 0;
-  for (const c of comps) if (c.out) { anyOut = true; for (const g of c.gates) tradeCap += S.road[g] === 2 ? 60 : 30; tradeCap += c.ports * 90; }
+  let pop = 0, jobs = 0, cjobs = 0, ijobs = 0, anyOut = false, tradeCap = 0, upkeep = 0, upSvc = 0, polluters = 0, airports = 0;
+  for (const c of comps) if (c.out) { anyOut = true; for (const g of c.gates) tradeCap += S.road[g] === 2 ? 60 : 30; tradeCap += c.ports * 90 + (c.air || 0) * 40; }
   /* lưới điện: nhà máy và trạm điện cách nhau không quá 10 ô thì tự nối dây */
   let pwSup = 0, pwUsed = 0; const nodes = S.list.filter(b => PR[b.k]), par = nodes.map((_, k) => k), find = a => { while (par[a] !== a) a = par[a] = par[par[a]]; return a; }, pairs = [], plinks = [], pcomps = [], pcm = new Map();
   for (let a = 0; a < nodes.length; a++) for (let b = a + 1; b < nodes.length; b++) { const d2 = (nodes[a].x - nodes[b].x) ** 2 + (nodes[a].y - nodes[b].y) ** 2; if (d2 <= LINK * LINK) pairs.push([d2, a, b]); }
@@ -615,7 +638,8 @@ function analyze(S) {
     if (cov[b.k] && (b.k === 'park' || b.c >= 0) && !(S.bust && SERVICES[b.k])) stamp(cov[b.k], b.x, b.y, DEF[b.k].r, 1);
     if (b.k === 'C' && b.l && b.c >= 0) stamp(cov.shop, b.x, b.y, 4, 1);
     if (b.k === 'R' && b.p) stamp(dens, b.x, b.y, 5, b.p);
-    const ps = (b.k === 'I' ? IPOL[b.l] : b.k === 'coal' ? 9 : (b.k === 'quarry' || b.k === 'gold' || b.k === 'gem') ? 2 : 0) * (S.pol && S.pol.eco ? 0.75 : 1);
+    if (b.k === 'airport' && b.c >= 0 && b.pw) airports++;
+    const ps = (b.k === 'I' ? IPOL[b.l] : b.k === 'coal' ? 9 : b.k === 'airport' ? 5 : (b.k === 'quarry' || b.k === 'gold' || b.k === 'gem') ? 2 : 0) * (S.pol && S.pol.eco ? 0.75 : 1);
     if (ps && b.c >= 0) polluters += b.k === 'coal' ? 4 : b.k === 'I' ? b.l : 1;
     if (ps && b.c >= 0) for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const nx = b.x + dx, ny = b.y + dy; if (!inb(nx, ny)) continue; const dd = Math.hypot(dx, dy); if (dd <= 4.3) poll[ix(nx, ny)] += ps * (1 - dd / 5); }
     if (b.k === 'R') pop += b.p;
@@ -639,7 +663,7 @@ function analyze(S) {
       if (b.k === 'C') { if (b.l) dC.push(b.rd); continue; }
       if (jobsOf(b) > 0 && b.k !== 'site') dW.push(b.rd);
       const tk = b.k === 'I' ? IOUT[b.l] * 2 : (b.k === 'farm' || b.k === 'lumber' || b.k === 'quarry' || b.k === 'fish') ? 1.5 : (b.k === 'gold' || b.k === 'gem') ? 0.5 : 0; if (tk) oT[b.rd] += tk;
-      if (b.k === 'port') dT.push(b.rd);
+      if (b.k === 'port' || b.k === 'airport') dT.push(b.rd);
     }
     for (const c of comps) for (const g of c.gates) dT.push(g);
     const flow = (dst, org, wgt) => {
@@ -658,7 +682,7 @@ function analyze(S) {
   const workers = Math.floor(pop * wr), staff = jobs ? Math.min(1, workers / jobs) : 0;
   let cS = 0, cC = 0, pS = 0, upVar = 0; for (const b of S.list) if (b.k === 'R' && b.p) { const i = ix(b.x, b.y); if (cov.school[i]) cS += b.p; if (cov.clinic[i]) cC += b.p; pS += poll[i] * b.p; for (const k in SVAR) if (cov[k][i]) upVar += b.p * SVAR[k]; }
   S.pop = pop;
-  return S.d = { comp, comps, cov, dens, poll, load, pop, jobs, cjobs, ijobs, workers, staff, unemp: workers - jobs > 4 ? (workers - jobs) / workers : 0, anyOut, tradeCap, ports, upkeep: upkeep + upSvc + upVar, upBase: upkeep, upSvc: upSvc + upVar, upSvcFix: upSvc, polluters, elder, wr, elderN: Math.round(pop * elder), kidsN: Math.round(pop * 0.2), unempN: Math.max(0, workers - jobs), schoolCov: pop ? cS / pop : 1, clinicCov: pop ? cC / pop : 1, avgPoll: pop ? pS / pop : 0, pwSup, pwUsed, nRoad: nRoad + nAve, pcomps, pnet, plinks };
+  return S.d = { comp, comps, cov, dens, poll, load, pop, jobs, cjobs, ijobs, workers, staff, unemp: workers - jobs > 4 ? (workers - jobs) / workers : 0, anyOut, tradeCap, ports, airports, upkeep: upkeep + upSvc + upVar, upBase: upkeep, upSvc: upSvc + upVar, upSvcFix: upSvc, polluters, elder, wr, elderN: Math.round(pop * elder), kidsN: Math.round(pop * 0.2), unempN: Math.max(0, workers - jobs), schoolCov: pop ? cS / pop : 1, clinicCov: pop ? cC / pop : 1, avgPoll: pop ? pS / pop : 0, pwSup, pwUsed, nRoad: nRoad + nAve, pcomps, pnet, plinks };
 }
 
 /* ----- Điều kiện để một lô đất lên tầng ----- */
@@ -700,11 +724,12 @@ function step(S) {
   const eff = d.staff * fH * fS, PV = { food: 1, wood: 1.5, stone: 2, goods: 3, gold: 30, gem: 90 };
   let Y = 0, lostJam = 0, lostPw = 0, lostTax = 0;
   const jammed = b => b.rd >= 0 && d.load[b.rd] > 1.2;
-  const make = (b, k, base) => { const jam = jammed(b), q = base * eff * (jam ? 0.6 : 1); st[k] += q; Y += q * PV[k]; b.jam = jam ? 1 : 0; if (jam) lostJam += base * eff * 0.4 * PV[k]; return q; };
+  const make = (b, k, base) => { if (SPECB[S.info.spec] === b.k) base *= 1.3; const jam = jammed(b), q = base * eff * (jam ? 0.6 : 1); st[k] += q; Y += q * PV[k]; b.jam = jam ? 1 : 0; if (jam) lostJam += base * eff * 0.4 * PV[k]; return q; };
   for (const b of S.list) {
     if (b.k === 'site') { b.l -= Math.max(0.3, d.staff); if (b.l <= 0) done.push(b); continue; }
     if (b.c < 0) continue; const i = ix(b.x, b.y);
-    if (b.k === 'resort') { b.q = quality(S, b); const clean = d.poll[i] < 2 ? 1 : d.poll[i] < 5 ? 0.4 : 0.1, full = d.anyOut ? 12 * b.q * clean * (b.pw ? 1 : 0.5) * (0.4 + 0.6 * d.staff) : 0; b.jam = jammed(b) ? 1 : 0; b.inc = full * (b.jam ? 0.7 : 1); lostJam += full - b.inc; fin.tour += b.inc; Y += b.inc; if (clean < 1) S.flag.dirtyResort = i + 1; continue; }
+    if (b.k === 'resort') { b.q = quality(S, b); const clean = d.poll[i] < 2 ? 1 : d.poll[i] < 5 ? 0.4 : 0.1, full = d.anyOut ? 12 * (d.airports ? 1.6 : 1) * b.q * clean * (b.pw ? 1 : 0.5) * (0.4 + 0.6 * d.staff) : 0; b.jam = jammed(b) ? 1 : 0; b.inc = full * (b.jam ? 0.7 : 1); lostJam += full - b.inc; fin.tour += b.inc; Y += b.inc; if (clean < 1) S.flag.dirtyResort = i + 1; continue; }
+    if (b.k === 'airport') { const full = b.pw && d.anyOut ? Math.min(45, 6 + d.pop * 0.03) * clamp(S.happy / 60, 0.4, 1.3) * (0.4 + 0.6 * d.staff) : 0; b.jam = jammed(b) ? 1 : 0; b.inc = full * (b.jam ? 0.7 : 1); lostJam += full - b.inc; fin.tour += b.inc; Y += b.inc; }
     if (b.k === 'farm') make(b, 'food', S.fert[i] ? 6 : 3);
     else if (b.k === 'fish') make(b, 'food', 5 * b.q);
     else if (b.k === 'quarry') make(b, 'stone', 2);
@@ -795,7 +820,7 @@ function step(S) {
   }
   const flee = (S.happy < 35 && d.pop > 20) || (pol.tp === 3 && S.happy < 50 && d.pop > 30);
   if (rd > 0 && d.anyOut && free > 0 && !flee && !S.bust) {
-    let arr = Math.min(free, Math.max(1, Math.round(rd * 0.1 * [1.15, 1, 0.85, 0.6][pol.tp] * clamp(S.happy / 60, 0.3, 1.4))), 3 + Math.floor(d.pop * 0.04));
+    let arr = Math.min(free, Math.max(1, Math.round(rd * 0.1 * (d.airports ? 1.25 : 1) * [1.15, 1, 0.85, 0.6][pol.tp] * clamp(S.happy / 60, 0.3, 1.4))), 3 + Math.floor(d.pop * 0.04));
     const open = Rl.filter(b => isOut(b) && b.p < RCAP[b.l]);
     while (arr > 0 && open.length) { const k = Math.random() * open.length | 0, b = open[k], n = Math.min(arr, RCAP[b.l] - b.p, 1 + (Math.random() * 4 | 0)); b.p += n; arr -= n; free -= n; if (S.resettle > 0) S.resettle = Math.max(0, S.resettle - n); ev.push({ t: 'arrive', b, n }); if (b.p >= RCAP[b.l]) open.splice(k, 1); }
   } else if (rd < -6 || flee) {
@@ -837,7 +862,7 @@ function step(S) {
 function character(S) {
   const j = { agri: 0, fish: 0, mine: 0, ind: 0, com: 0, tour: 0 }; let parks = 0, ps = 0, pn = 0;
   for (const b of S.list) {
-    if (b.k === 'resort') j.tour += 12; if (b.k === 'farm') j.agri += 2; else if (b.k === 'fish') j.fish += 3; else if (b.k === 'lumber' || b.k === 'quarry' || b.k === 'gold' || b.k === 'gem') j.mine += jobsOf(b);
+    if (b.k === 'resort') j.tour += 12; if (b.k === 'airport') j.tour += 20; if (b.k === 'farm') j.agri += 2; else if (b.k === 'fish') j.fish += 3; else if (b.k === 'lumber' || b.k === 'quarry' || b.k === 'gold' || b.k === 'gem') j.mine += jobsOf(b);
     else if (b.k === 'I') j.ind += jobsOf(b); else if (b.k === 'C') j.com += jobsOf(b); else if (b.k === 'park') parks++;
     if (b.k === 'R' && b.p) { ps += S.d.poll[ix(b.x, b.y)] * b.p; pn += b.p; }
   }
@@ -907,6 +932,7 @@ function advisorAll(S) {
   if (grow && wantTower >= 2) out.push({ t: 'Chung cư muốn thành cao ốc', m: 'Cao ốc cần công viên, bến xe buýt ở gần và không khí sạch. Đặt ' + (towerTool === 'park' ? 'công viên' : 'bến xe buýt') + ' gần đây.', tool: towerTool, at: towerAt });
   if (f.mat) out.push({ t: 'Thiếu gỗ, đá để lên tầng', m: 'Nhà muốn lên tầng nhưng kho hết gỗ hoặc đá. Mở Chợ để mua, hoặc lập trại gỗ, mỏ đá.', act: 'market' });
   if (f.noForest) out.push({ t: 'Rừng bị chặt hết', m: 'Trại gỗ không còn cây. Trồng lại cây quanh trại gỗ.', tool: 'tree' });
+  if (d.pop >= 600 && S.money >= 3500 && !S.bust && !S.list.some(b => b.k === 'airport')) out.push({ t: 'Mở sân bay', m: 'Thành phố đã đông. Sân bay đón khách phương xa, khu nghỉ dưỡng đông khách hơn, vàng và đá quý bán được giá hơn. Cần bãi trống 3×3 ô, 3.000 xu và 40 đá.', tool: 'airport' });
   if (!d.ports && d.pop >= 150 && S.nav.some(v => v)) out.push({ t: 'Mở cảng', m: 'Bản đồ có đường thủy. Cảng sát nước bán hàng được giá gấp rưỡi.', tool: 'port' });
   if (f.resettle) out.unshift({ t: 'Dân tái định cư chưa có nhà', m: 'Còn ' + S.resettle + ' người ở mảnh đất mới mua đang chờ chỗ ở. Tô thêm khu nhà ở màu vàng cho họ.', tool: 'R' });
   if (S.bought < NP - 9 && !S.pend && landUse(S) > 0.55) out.push({ t: 'Đất sắp chật', m: 'Thành phố đã dùng hơn nửa số đất. Vào Đất đai, chọn Mua đất rồi bấm vào mảnh muốn mua để xem giá và điều kiện.', tool: 'land' });
@@ -917,9 +943,9 @@ function advisorAll(S) {
 function advisor(S, k) { const a = advisorAll(S), u = []; for (const q of a) { if (u.length < 3 && !u.some(z => z.tool === q.tool && z.act === q.act)) u.push(q); } return u[(k || 0) % u.length]; }
 
 /* ----- Lưu / mở lại ----- */
-function ser(S) { const oq = {}; for (let i = 0; i < N; i++) if (S.ore[i]) oq[i] = Math.round(S.oreQ[i] * 10) / 10; return { v: 2, seed: S.seed, name: S.name, money: Math.round(S.money), stock: S.stock, tick: S.tick, hist: S.hist, mile: S.mile, happy: S.happy, grantT: S.grantT || 0, mods: S.mods, own: Array.from(S.own).join(''), bought: S.bought, pend: S.pend, resettle: S.resettle || 0, pol: S.pol, debt: Math.round(S.debt || 0), bust: S.bust || 0, incE: S.incE || 0, bailT: S.bailT == null ? null : S.bailT, oreQ: oq, road: Array.from(S.road).join(''), b: S.list.map(b => [b.k, b.x, b.y, b.l, b.p]) }; }
+function ser(S) { const oq = {}; for (let i = 0; i < N; i++) if (S.ore[i]) oq[i] = Math.round(S.oreQ[i] * 10) / 10; return { v: 2, gen: S.gen || 1, seed: S.seed, name: S.name, money: Math.round(S.money), stock: S.stock, tick: S.tick, hist: S.hist, mile: S.mile, happy: S.happy, grantT: S.grantT || 0, mods: S.mods, own: Array.from(S.own).join(''), bought: S.bought, pend: S.pend, resettle: S.resettle || 0, pol: S.pol, debt: Math.round(S.debt || 0), bust: S.bust || 0, incE: S.incE || 0, bailT: S.bailT == null ? null : S.bailT, oreQ: oq, road: Array.from(S.road).join(''), b: S.list.map(b => [b.k, b.x, b.y, b.l, b.p]) }; }
 function deser(o) {
-  const S = newState(o.seed, o.name, true);
+  const S = newState(o.seed, o.name, true, o.gen || 1);
   for (const k in o.mods) { S.terr[+k] = o.mods[k]; if (o.mods[k] !== WATER) { S.nav[+k] = 0; S.river[+k] = 0; } } S.mods = o.mods || {};
   for (let i = 0; i < N; i++) S.road[i] = +o.road[i] || 0;
   for (let p = 0; p < NP; p++) S.own[p] = +o.own[p] || 0; S.bought = o.bought || 0; S.pend = o.pend || null; S.resettle = o.resettle || 0; S.pol = Object.assign({ tp: 1, tb: 1, eco: 0, wf: 1 }, o.pol); S.debt = o.debt || 0; S.bust = o.bust || 0; S.incE = o.incE || 0; S.bailT = o.bailT == null ? null : o.bailT;
@@ -941,7 +967,7 @@ const cam = { x: 0, y: 0, z: 1 };
 let tool = 'view', overlay = '', speed = 1, acc = 0, last = 0, now = 0;
 const ground = document.createElement('canvas'), gctx = ground.getContext('2d');
 let GS = 1.5, gDirty = true, agents = [], floats = [], puffs = [], conf = [], hint = null, hintFor = '', drag = null, pinch = null, sel = null;
-let cache = { R: [], work: [], bus: [], ports: [], prod: [], gates: [], resorts: [] };
+let cache = { R: [], work: [], bus: [], ports: [], prod: [], gates: [], resorts: [], air: [] }, planes = [], planeAt = 0, toolUntil = 0, toolSpan = 1;
 const ptrs = new Map(), keys = {};
 let soundOn = true, actx = null, saveAt = 0, tipTool = null, toolTipUntil = 0, spawnT = 0, toastT = 0;
 let rq = 1, slowN = 0, fastN = 0;
@@ -957,9 +983,10 @@ const GROUPS = [
   ['Điện', [['wind', 'Điện gió', 150], ['coal', 'Điện than', 300], ['hydro', 'Thủy điện', 450], ['sub', 'Trạm điện', 40]]],
   ['Dịch vụ', [['school', 'Trường học', 250], ['clinic', 'Trạm y tế', 200], ['police', 'Công an', 220], ['bus', 'Xe buýt', 150]]],
   ['Vui chơi', [['tree', 'Trồng cây', 8], ['park', 'Công viên', 60], ['fun', 'Vui chơi', 350], ['stadium', 'Sân bóng', 2000], ['resort', 'Nghỉ dưỡng', 800]]],
-  ['Giao thương', [['port', 'Cảng', 500], ['market', 'Chợ', 0]]],
+  ['Giao thương', [['port', 'Cảng', 500], ['airport', 'Sân bay', 3000], ['market', 'Chợ', 0]]],
   ['Đất đai', [['land', 'Mua đất', 0], ['flat', 'Phá núi', 60], ['fill', 'Lấp biển', 40]]]
 ];
+const SPECN = { forest: ['Vùng rừng gỗ', 'rừng bạt ngàn, trại gỗ được nhiều gỗ hơn; vàng và đá quý hiếm'], gold: ['Vùng mỏ vàng', 'nhiều mạch vàng, mạch nào cũng dày; rừng thưa'], gem: ['Vùng đá quý', 'nhiều mạch đá quý, mạch dày; rừng thưa'], stone: ['Vùng núi đá', 'núi đá khắp nơi, mỏ đá được nhiều đá hơn; đất bằng ít'], rice: ['Vùng lúa gạo', 'đất màu mỡ rất rộng, ruộng được mùa hơn; ít núi, quặng hiếm'], sea: ['Vùng biển', 'biển rộng, bến cá được nhiều cá hơn; hợp làm cảng và nghỉ dưỡng'] };
 const TOOLNAME = {}; for (const g of GROUPS) for (const t of g[1]) TOOLNAME[t[0]] = t;
 const TOOLTIP = {
   view: 'Kéo để xem bản đồ. Bấm vào nhà, đường hay mảnh đất để biết thêm.',
@@ -981,6 +1008,7 @@ const TOOLTIP = {
   tree: 'Kéo để trồng rừng: chắn khói và nuôi trại gỗ.',
   bus: 'Giảm kẹt xe quanh bến. Cần cho cao ốc.',
   port: 'Phải sát biển hoặc sông thông ra ngoài. Có cảng, hàng bán được giá gấp rưỡi.',
+  airport: 'Cần bãi phẳng trống 3×3 ô, 3.000 xu và 40 đá, có điện. Đón khách phương xa, nghỉ dưỡng đông khách hơn, vàng và đá quý được giá. Rất ồn, đừng đặt sát nhà.',
   stadium: 'Cả vùng rộng quanh sân đều vui hẳn lên. Rất đắt, dành cho thành phố đã giàu.',
   doze: 'Kéo để phá đường, công trình hoặc chặt cây. Phá cũng tốn xu: đường 4, đại lộ 8, nhà 5. Lỡ tay thì bấm Hoàn tác.',
   land: 'Bấm vào mảnh đất mờ để xem giá và điều kiện. Đất có vàng, đá quý thì đắt. Phải đền bù cho dân đang ở đó và chờ làm thủ tục.',
@@ -1175,6 +1203,9 @@ function paint(c, k, l, v) {
     case 'site0': { for (let q = 0; q < 4; q++) Rc(c, 3 + q * 9, 63, 6, 2.4, q % 2 ? '#fff' : '#e5484d');
       if (v === 2) { RR(c, 3, 70, 34, 27, 7, 'rgba(241,222,163,.9)'); P(c, [5, 95, 12, 83, 19, 95], '#c9a86a'); P(c, [22, 96, 29, 86, 36, 96], '#b9975a'); } else { P(c, [2, 97, 8, 85, 15, 97], '#8d959d'); P(c, [22, 98, 28, 89, 35, 98], '#7b838b'); P(c, [12, 98, 16, 92, 21, 98], '#a9b0b6'); }
       RR(c, 9, 85, 16, 7, 2, '#f2b632'); Rc(c, 12, 79, 8, 7, '#f2b632'); Rc(c, 13.5, 80.5, 5, 3.6, '#cfe8f5'); RR(c, 7, 91.5, 20, 4.6, 2.3, '#333'); c.strokeStyle = '#f2a31b'; c.lineWidth = 2.5; c.lineJoin = 'round'; c.lineCap = 'round'; c.beginPath(); c.moveTo(23, 83); c.lineTo(30, 73); c.lineTo(34, 83); c.stroke(); P(c, [32, 83, 37, 83, 35.6, 88.5, 32.8, 87.5], '#5b646e'); break; }
+    case 'airport0': { Rc(c, 0, 60, 40, 40, '#cfd3d6'); Rc(c, 0, 80, 40, 12, '#4f5862'); for (let q = 0; q < 4; q++) Rc(c, 2 + q * 10, 85.3, 6, 1.4, '#fff');
+      RR(c, 3, 65, 23, 11, 2, '#f4f6f8'); RR(c, 3, 63.5, 23, 3.4, 1.7, '#3b82c4'); Rc(c, 5.5, 69, 18, 4, '#7fc4ea'); for (let q = 1; q < 4; q++) Rc(c, 5.5 + q * 4.5 - 0.3, 69, 0.6, 4, '#f4f6f8');
+      Rc(c, 30.5, 50, 4, 27, '#e9edf0'); Rc(c, 33, 50, 1.5, 27, '#c5ccd2'); RR(c, 27.5, 43.5, 10, 7.5, 2, '#14304a'); Rc(c, 29, 45.3, 7, 3, '#9fe3f5'); Ci(c, 32.5, 42, 1.4, '#e5484d'); break; }
     case 'port0': { RR(c, 1.5, 61.5, 37, 37, 3, '#bfc5ca'); Rc(c, 4, 84, 12, 6, '#e5484d'); Rc(c, 4, 78, 12, 6, '#3b82c4'); Rc(c, 17, 84, 10, 6, '#f2b632'); Rc(c, 4, 90, 12, 6, '#2f9e5b'); Rc(c, 17, 90, 10, 6, '#e5484d');
       c.strokeStyle = '#f2a31b'; c.lineWidth = 2.4; c.lineJoin = 'round'; c.beginPath(); c.moveTo(30, 96); c.lineTo(30, 56); c.lineTo(8, 56); c.moveTo(36, 96); c.lineTo(36, 56); c.lineTo(30, 56); c.lineTo(33, 48); c.lineTo(36, 56); c.stroke();
       c.lineWidth = 0.8; c.strokeStyle = '#333'; c.beginPath(); c.moveTo(13, 56); c.lineTo(13, 66); c.stroke(); Rc(c, 10.5, 66, 5, 4, '#2f9e5b'); break; }
@@ -1210,7 +1241,7 @@ function toolIcon(cn, id) {
 }
 let tab = 0, dragScrolled = false;
 const groupOf = id => GROUPS.findIndex(g => g[1].some(t => t[0] === id));
-const priceText = (id, cost) => id === 'road' ? '5 xu, 1 đá' : id === 'ave' ? '15 xu, 2 đá' : id === 'doze' ? 'từ 1 xu' : id === 'market' ? 'mua và bán' : id === 'land' ? 'xem giá' : cost ? fmt(cost) + ' xu' : '\u00a0';
+const priceText = (id, cost) => id === 'road' ? '5 xu, 1 đá' : id === 'ave' ? '15 xu, 2 đá' : id === 'airport' ? '3.000 xu, 40 đá' : id === 'doze' ? 'từ 1 xu' : id === 'market' ? 'mua và bán' : id === 'land' ? 'xem giá' : cost ? fmt(cost) + ' xu' : '\u00a0';
 function buildBar() {
   const tb = $('tabs'); tb.innerHTML = '';
   GROUPS.forEach((g, k) => { const b = document.createElement('button'); b.className = 'tab'; b.id = 'tab_' + k; b.textContent = g[0]; b.onclick = () => { if (dragScrolled) return; tab = k; buildTools(); snd(600, 0.04); }; tb.append(b); });
@@ -1243,6 +1274,7 @@ function setTool(id) {
   for (const b of document.querySelectorAll('.tb')) b.classList.toggle('on', b.id === 'tb_' + id);
   cv.style.cursor = id === 'view' || id === 'land' ? 'grab' : 'crosshair'; hint = null; closeInfo();
   setTip(TOOLNAME[id][1], TOOLTIP[id]); toolTipUntil = now + 8;
+  if (id === 'view') toolUntil = 0; else { toolSpan = 12; toolUntil = now + 12; }
 }
 
 /* ----- tòa thị chính: thuế, phí, an sinh ----- */
@@ -1290,7 +1322,7 @@ function fillMarket() {
     row.innerHTML = '<u style="background:' + col + '"></u><span><b>' + n + '</b><small>' + note + '</small></span><b class="q">' + fmt(have) + '</b>';
     const btn = (txt, fn, dis) => { const b = document.createElement('button'); b.className = 'btn sm'; b.textContent = txt; b.disabled = !!dis; b.onclick = fn; row.append(b); };
     if (buy) btn('Mua 10 · ' + PRICE.buy[k] * 10 + ' xu', () => doTrade('buy', k, 10), S.money < PRICE.buy[k] * 10);
-    if (k === 'gold' || k === 'gem') btn('Bán hết · ' + fmt(have * PRICE.sell[k] * (S.d.ports ? 1.2 : 1)) + ' xu', () => doTrade('sell', k, have), have < 1);
+    if (k === 'gold' || k === 'gem') btn('Bán hết · ' + fmt(have * PRICE.sell[k] * gemMult(S)) + ' xu', () => doTrade('sell', k, have), have < 1);
     else if (PRICE.sell[k]) btn('Bán 10 · ' + PRICE.sell[k] * 10 + ' xu', () => doTrade('sell', k, 10), have < 10);
     el.append(row);
   }
@@ -1339,8 +1371,9 @@ const tileAt = (sx, sy) => ({ x: Math.floor((sx / cam.z + cam.x) / TS), y: Math.
 /* ----- người và xe ----- */
 const roadPass = i => S.road[i] > 0;
 function recache() {
-  const c = cache = { R: [], work: [], bus: [], ports: [], prod: [], gates: [], resorts: [] };
+  const c = cache = { R: [], work: [], bus: [], ports: [], prod: [], gates: [], resorts: [], air: [] };
   for (const b of S.list) {
+    if (b.k === 'airport') c.air.push(b);
     if (b.rd < 0) continue;
     if (b.k === 'R') { if (b.p > 0) c.R.push(b); } else if (jobsOf(b) > 0) c.work.push(b);
     if (b.k === 'bus') c.bus.push(b); if (b.k === 'port') c.ports.push(b); if (b.k === 'resort') c.resorts.push(b);
@@ -1487,6 +1520,7 @@ function showInfo(x, y, fresh) {
       else if (b.k === 'resort') h += '<p>Đang thu khoảng ' + fmt((b.inc || 0) * 4) + ' xu mỗi tháng từ khách du lịch. Cảnh đẹp ' + Math.round(b.q * 100) + '%' + (d.poll[i] >= 2 ? ', nhưng <b>khói bụi làm khách bỏ đi</b>' : '') + (b.pw ? '.' : ', chưa có điện nên khách ít.') + '</p>';
       else if (b.k === 'site') h += '<p>' + (b.p === 1 ? 'Đang phá núi.' : 'Đang lấp nước.') + ' Còn khoảng ' + Math.ceil(b.l / Math.max(0.3, d.staff)) + ' tuần. Thành phố càng đủ thợ thì làm càng nhanh.</p>';
       else if (b.k === 'port') h += '<p>Tàu chở hàng đi bán. Giá bán gấp rưỡi.</p>';
+      else if (b.k === 'airport') h += '<p>' + (b.pw ? 'Đang đón khách phương xa, thu khoảng ' + fmt((b.inc || 0) * 4) + ' xu mỗi tháng. Thành phố càng đông, dân càng vui thì khách càng nhiều.' : '<b>Chưa có điện nên máy bay chưa lên xuống được.</b>') + ' Có sân bay, khu nghỉ dưỡng đông khách hơn 60%, vàng và đá quý bán được giá hơn 40%. Máy bay rất ồn: nhà trong vòng 4 ô kém vui.</p>';
       else h += '<p>' + TOOLTIP[b.k] + '</p>';
       if (jobsOf(b)) h += '<small>' + jobsOf(b) + ' chỗ làm.</small>';
     }
@@ -1522,10 +1556,10 @@ function commit(tiles) {
   let n = 0, spent = 0, why = '', lx = 0, ly = 0, far = 0; const sn = JSON.stringify(ser(S)), needRoad = DEF[tool] && tool !== 'park' && tool !== 'sub' && tool !== 'flat' && tool !== 'fill';
   for (const [x, y] of tiles) { const r = canPlace(S, tool, x, y); if (!r.ok) { if (r.why) why = r.why; continue; } if (S.money < r.cost) { why = 'Chưa đủ xu'; break; } if ((r.stone || 0) > S.stock.stone) { why = 'Hết đá rồi. Mở Chợ để mua'; break; } if ((r.wood || 0) > S.stock.wood) { why = 'Hết gỗ rồi. Mở Chợ để mua'; break; } if ((r.fill || 0) > S.stock.fill) { why = 'Chưa có đất đá. Phải phá núi trước'; break; } if (place(S, tool, x, y)) { n++; spent += r.cost; lx = x; ly = y; if (needRoad && !roadsNear(S, x, y).length) far++; } }
   const last = tiles[tiles.length - 1];
-  if (n) { armUndo(sn); changed(tool === 'doze'); if (far) addFloat(lx, ly - 0.7, far > 1 ? far + ' ô xa đường quá' : 'Xa đường quá', '#d9412f'); if (DEF[tool] && !ZC[tool] && DEF[tool].cost >= 150) { setTool('view'); toolTipUntil = 0; } addFloat(lx, ly, '−' + spent + ' xu', '#14304a'); snd(520 + Math.min(n, 8) * 30, 0.07); if (why === 'Chưa đủ xu' || why.indexOf('Hết') === 0 || why.indexOf('Chưa có') === 0) addFloat(last[0], last[1] - 0.6, why, '#d9412f'); }
+  if (n) { toolSpan = 6; toolUntil = now + 6; armUndo(sn); changed(tool === 'doze'); if (far) addFloat(lx, ly - 0.7, far > 1 ? far + ' ô xa đường quá' : 'Xa đường quá', '#d9412f'); if (DEF[tool] && !ZC[tool] && DEF[tool].cost >= 150) { setTool('view'); toolTipUntil = 0; } addFloat(lx, ly, '−' + spent + ' xu', '#14304a'); snd(520 + Math.min(n, 8) * 30, 0.07); if (why === 'Chưa đủ xu' || why.indexOf('Hết') === 0 || why.indexOf('Chưa có') === 0) addFloat(last[0], last[1] - 0.6, why, '#d9412f'); }
   else if (why && inb(last[0], last[1])) { addFloat(last[0], last[1], why, '#d9412f'); snd(170, 0.12, 'square', 0.03); }
 }
-function paintAt(t) { if (!inb(t.x, t.y)) return; const r = canPlace(S, tool, t.x, t.y); if (!r.ok) return; if (S.money < r.cost) { addFloat(t.x, t.y, 'Chưa đủ xu', '#d9412f'); return; } if (place(S, tool, t.x, t.y)) { if (strokeSnap) { armUndo(strokeSnap); strokeSnap = null; } changed(tool === 'doze'); snd(tool === 'doze' ? 240 : 600, 0.05); } }
+function paintAt(t) { if (!inb(t.x, t.y)) return; const r = canPlace(S, tool, t.x, t.y); if (!r.ok) return; if (S.money < r.cost) { addFloat(t.x, t.y, 'Chưa đủ xu', '#d9412f'); return; } if (place(S, tool, t.x, t.y)) { toolSpan = 6; toolUntil = now + 6; if (strokeSnap) { armUndo(strokeSnap); strokeSnap = null; } changed(tool === 'doze'); snd(tool === 'doze' ? 240 : 600, 0.05); } }
 
 cv.addEventListener('pointerdown', e => {
   try { cv.setPointerCapture(e.pointerId); } catch (_) { }
@@ -1586,13 +1620,13 @@ function drawOverlay(x0, y0, x1, y1) {
 }
 function mix(a, b, t) { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16), f = s => Math.round(((pa >> s) & 255) + (((pb >> s) & 255) - ((pa >> s) & 255)) * t); return 'rgb(' + f(16) + ',' + f(8) + ',' + f(0) + ')'; }
 function mkHint() {
-  hintFor = tool; hint = null; if (!['farm', 'lumber', 'quarry', 'fish', 'port', 'hydro', 'wind', 'gold', 'gem', 'resort', 'flat', 'fill'].includes(tool)) return;
+  hintFor = tool; hint = null; if (!['farm', 'lumber', 'quarry', 'fish', 'port', 'airport', 'hydro', 'wind', 'gold', 'gem', 'resort', 'flat', 'fill'].includes(tool)) return;
   hint = new Uint8Array(N);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = ix(x, y); if (!canPlace(S, tool, x, y).ok) continue; hint[i] = tool === 'resort' ? (quality(S, { k: 'resort', x, y }) > 0.7 ? 2 : 1) : tool === 'gold' || tool === 'gem' ? 2 : tool === 'farm' ? (S.fert[i] ? 2 : 0) : tool === 'wind' ? (quality(S, { k: 'wind', x, y }) > 1 ? 2 : 0) : tool === 'hydro' ? 2 : 1; }
 }
 
 /* ----- vẽ mỗi khung hình ----- */
-const BH = { R: [0, 22, 34, 48, 84], C: [0, 18, 32, 50], I: [0, 22, 40, 34], coal: 48, school: 26, clinic: 22, police: 26, port: 38, lumber: 18, gold: 20, gem: 20, bus: 12, fish: 12, stadium: 6 };
+const BH = { R: [0, 22, 34, 48, 84], C: [0, 18, 32, 50], I: [0, 22, 40, 34], coal: 48, school: 26, clinic: 22, police: 26, port: 38, airport: 30, lumber: 18, gold: 20, gem: 20, bus: 12, fish: 12, stadium: 6 };
 const WIRE = { sub: [20, 55], wind: [20.2, 48], coal: [14, 68], hydro: [34, 51] };
 const wireAt = b => [b.x * TS + WIRE[b.k][0], (b.y + 1) * TS - 100 + WIRE[b.k][1]];
 function frame(t) {
@@ -1602,6 +1636,8 @@ function frame(t) {
   if (dt > 0.03) { if (++slowN > 45 && rq > 0.55 && dpr > 1) { rq -= 0.2; slowN = 0; resize(); } } else if (dt < 0.022) slowN = Math.max(0, slowN - 1);
   if (started && speed) { acc += dt * (speed === 3 ? 3.4 : 1); let n = 0; while (acc >= 1.4 && n++ < 3) { acc -= 1.4; tick(); } }
   if (saveAt && now > saveAt) { saveAt = 0; save(); }
+  /* chọn công cụ mà để yên thì tự về chế độ Xem, tránh chạm nhầm là xây nhầm */
+  if (tool !== 'view' && toolUntil) { if (drag || ptrs.size) { toolSpan = 6; toolUntil = Math.max(toolUntil, now + 6); } if (now > toolUntil) { setTool('view'); toolTipUntil = 0; } else { const el = $('tb_' + tool); if (el) el.style.setProperty('--tl', clamp((toolUntil - now) / toolSpan, 0, 1).toFixed(3)); } }
   if (toastT && now > toastT) { toastT = 0; $('toast').hidden = true; }
   if (undoUntil && now > undoUntil) { undoUntil = 0; undoSnap = null; $('btnUndo').hidden = true; }
   if (camTo) { const k = Math.min(1, dt * 6); cam.x += (camTo.x - cam.x) * k; cam.y += (camTo.y - cam.y) * k; if (Math.abs(camTo.x - cam.x) + Math.abs(camTo.y - cam.y) < 2) camTo = null; }
@@ -1642,6 +1678,10 @@ function frame(t) {
   if (started) { ambient(dt); stepAgents(dt * (speed ? 1 : 0)); }
   const showWalk = z > 0.45;
   for (const a of agents) { if (a.type === 'walk' && !showWalk) continue; drawAgent(a); }
+  /* sân bay: bãi đỗ và đường băng trên 3×3 ô */
+  for (const b of cache.air) { if (S.b[ix(b.x, b.y)] !== b || b.x + 2 < x0 || b.x - 2 > x1 || b.y + 2 < y0 || b.y - 2 > y1) continue;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = b.x + dx, ny = b.y + dy; if ((!dx && !dy) || !inb(nx, ny) || S.road[ix(nx, ny)] || S.b[ix(nx, ny)]) continue; Rc(c, nx * TS, ny * TS, TS, TS, '#cfd3d6'); if (!dy) { Rc(c, nx * TS, ny * TS + 20, TS, 12, '#4f5862'); for (let q = 0; q < 4; q++) Rc(c, nx * TS + 2 + q * 10, ny * TS + 25.3, 6, 1.4, '#fff'); } }
+    c.strokeStyle = 'rgba(20,48,74,.25)'; c.lineWidth = 1.5; c.strokeRect((b.x - 1) * TS + 0.75, (b.y - 1) * TS + 0.75, TS * 3 - 1.5, TS * 3 - 1.5); }
   /* công trình */
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
     const b = S.b[ix(x, y)]; if (!b) continue; const px = x * TS, py = (y + 1) * TS - 100;
@@ -1654,6 +1694,17 @@ function frame(t) {
     const noRoad = b.c < 0 && b.k !== 'park' && b.k !== 'sub' && b.k !== 'site', dead = b.k === 'sub' && d.pcomps[b.pc] && d.pcomps[b.pc].sup <= 0, noPw = dead || (!noRoad && useOf(b.k, b.l) && !b.pw);
     if (noRoad || noPw) { const by = y * TS - 4 + Math.sin(now * 4 + b.id) * 2 - (b.k === 'sub' ? 14 : 0), bx = px + 20; Ci(c, bx, by, 8.5, '#14304a'); Ci(c, bx, by, 6.8, noPw ? '#ffd23f' : '#fff'); if (noPw) P(c, [bx + 1, by - 5, bx - 3.5, by + 0.8, bx - 0.3, by + 0.8, bx - 1.2, by + 5, bx + 3.5, by - 1, bx + 0.3, by - 1], '#14304a'); else { Rc(c, bx - 4.5, by - 2.2, 9, 4.4, '#626b75'); Rc(c, bx - 3.5, by - 0.4, 2, 0.9, '#fff'); Rc(c, bx + 1.5, by - 0.4, 2, 0.9, '#fff'); } }
   }
+  /* máy bay lên xuống */
+  if (started && speed && now > planeAt) { planeAt = now + 5 + Math.random() * 7; const live = cache.air.filter(b => b.c >= 0 && b.pw); if (live.length && planes.length < 3) planes.push({ b: pick(live), t0: now, land: Math.random() < 0.5 }); }
+  if (planes.length) planes = planes.filter(p => now - p.t0 < 7 && S.b[ix(p.b.x, p.b.y)] === p.b);
+  for (const p of planes) { const u = (now - p.t0) / 7, ax = (p.b.x + 0.5) * TS, gy = p.b.y * TS + 26; let x, h, al = 1;
+    if (p.land) { if (u < 0.72) { const v = u / 0.72; x = ax - 640 + 600 * v; h = 250 * Math.pow(1 - v, 1.5); } else { const v = (u - 0.72) / 0.28; x = ax - 40 + 46 * (1 - (1 - v) * (1 - v)); h = 0; al = v > 0.8 ? (1 - v) * 5 : 1; } }
+    else { if (u < 0.28) { const v = u / 0.28; x = ax - 14 + 60 * v * v; h = 0; al = Math.min(1, v * 5); } else { const v = (u - 0.28) / 0.72; x = ax + 46 + 640 * v; h = 270 * Math.pow(v, 1.3); } }
+    c.globalAlpha = al * 0.22 * (1 - h / 400); c.fillStyle = '#0f281e'; c.beginPath(); c.ellipse(x + h * 0.12, gy + 5 + h * 0.05, 15, 4.5, 0, 0, 7); c.fill(); c.globalAlpha = al;
+    c.save(); c.translate(x, gy - h); const sc = 1 + h / 330; c.scale(sc, sc);
+    P(c, [-2, 0, 5, 0, -5, 14, -9, 14], '#dfe5ea'); P(c, [-2, 0, 5, 0, -5, -14, -9, -14], '#f4f6f8'); P(c, [-13, 0, -9.5, 0, -14, 5.5, -16, 5.5], '#dfe5ea'); P(c, [-13, 0, -9.5, 0, -14, -5.5, -16, -5.5], '#f4f6f8');
+    RR(c, -15, -2.6, 30, 5.2, 2.6, '#ffffff'); Rc(c, -15, -0.6, 5, 1.2, '#e5484d'); RR(c, 9.5, -1.5, 3.6, 3, 1.2, '#14304a'); for (let q = 0; q < 5; q++) Rc(c, -7 + q * 3, -0.9, 1.5, 1.2, '#7fc4ea');
+    c.restore(); c.globalAlpha = 1; }
   /* dây điện nối các trạm */
   c.lineWidth = 1.3; c.lineCap = 'round';
   for (const [a, b] of d.plinks) {
@@ -1723,7 +1774,7 @@ function label(tx, ty, txt, col) { if (!txt) return; const c = ctx, fs = clamp(1
 
 /* ----- sổ thành phố ----- */
 function fillStats() {
-  const d = S.d; $('stTitle').textContent = S.name; $('stSub').textContent = character(S) + ' · chỉ số hạnh phúc ' + Math.round(S.happy) + '/100 · bản đồ số ' + S.seed;
+  const d = S.d; $('stTitle').textContent = S.name; $('stSub').textContent = character(S) + ' · chỉ số hạnh phúc ' + Math.round(S.happy) + '/100 · bản đồ số ' + S.seed + (SPECN[S.info.spec] ? ' · ' + SPECN[S.info.spec][0].toLowerCase() : '');
   const cn = $('chart'); cn.width = Math.max(300, cn.clientWidth * 2); cn.height = Math.max(160, cn.clientHeight * 2); const c = cn.getContext('2d'), w = cn.width, h = cn.height, hi = S.hist.concat([d.pop]), mx = Math.max(20, ...hi) * 1.15; c.clearRect(0, 0, w, h);
   c.strokeStyle = '#e3ebf1'; c.lineWidth = 2; c.font = '600 20px sans-serif'; c.fillStyle = '#5b7388'; c.textAlign = 'left';
   for (let k = 1; k <= 3; k++) { const y = h - 30 - (h - 50) * k / 3; c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); c.fillText(fmt(mx * k / 3), 8, y - 6); }
@@ -1751,8 +1802,8 @@ function drawMini(st) {
   for (let p = 0; p < NP; p++) if (!st.own[p]) { c.fillStyle = 'rgba(18,44,70,.42)'; c.fillRect(p % PW * PLOT * 3, (p / PW | 0) * PLOT * 3, PLOT * 3, PLOT * 3); }
   for (let i = 0; i < N; i++) if (st.ore[i]) { c.fillStyle = '#14304a'; c.fillRect(i % W * 3 - 2, (i / W | 0) * 3 - 2, 7, 7); c.fillStyle = st.ore[i] === 1 ? '#ffd23f' : '#ff6fc0'; c.fillRect(i % W * 3 - 1, (i / W | 0) * 3 - 1, 5, 5); }
   const s = st.start; c.fillStyle = '#e5484d'; c.beginPath(); c.arc(s % W * 3 + 1.5, (s / W | 0) * 3 + 1.5, 5, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.stroke();
-  const f = st.info, o = [];
-  if (f.sea) o.push(['#4a9fd8', 'Biển', 'bến cá, cảng, khu nghỉ dưỡng']); if (f.river) o.push(['#7fd0f5', 'Sông', 'thủy điện, cần làm cầu']); if (f.lake) o.push(['#5fb4e6', 'Hồ nước ngọt', 'ruộng quanh hồ được mùa']);
+  const f = st.info, o = []; if (SPECN[f.spec]) o.push(['#ffc531', 'Đặc sản: ' + SPECN[f.spec][0].toLowerCase(), SPECN[f.spec][1]]);
+  if (f.sea) o.push(['#4a9fd8', 'Biển', 'bến cá, cảng, khu nghỉ dưỡng']); if (f.river) o.push(['#7fd0f5', 'Sông', 'thủy điện, cảng sông để bán hàng đường thủy, cần làm cầu']); if (f.lake) o.push(['#5fb4e6', 'Hồ nước ngọt', 'ruộng quanh hồ được mùa']);
   o.push(['#3d9a4b', f.forest > 800 ? 'Nhiều rừng' : 'Ít rừng', f.forest > 800 ? 'dễ lập trại gỗ' : 'phải giữ và trồng thêm cây']);
   o.push(['#8d959d', f.rock > 340 ? 'Nhiều núi đá' : f.rock > 75 ? 'Có núi đá' : 'Gần như không có núi', f.rock > 75 ? 'mỏ đá, phá núi lấy đất lấp biển' : 'đá phải mua ở chợ']);
   if (f.gold) o.push(['#ffd23f', f.gold + ' mạch vàng', 'chấm vàng trên bản đồ']); if (f.gem) o.push(['#ff6fc0', f.gem + ' mạch đá quý', 'chấm hồng, hiếm và đắt']);
